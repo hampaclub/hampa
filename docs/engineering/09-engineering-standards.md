@@ -27,7 +27,7 @@ updated: 2026-12-29
 ## Git flow
 
 - `main` is deployable. **Never commit to `main` directly.**
-- Branch `feat/h3-events`, `fix/…`, `chore/…` → PR → Vercel preview → review → squash-merge.
+- Work starts from a task in the **Hampa** project in Lifous (the backlog; GitHub Issues are off). Branch `feat/h3-events`, `fix/…`, `chore/…` → PR → Vercel preview → review → squash-merge.
 - Agents may commit, push their own branch and open a **draft** PR on their own. A plan → "go" stop stays for schema, auth/permissions, gamification, new dependencies and CI/agent config. Marking ready and merging are human-only (decided 2026-12-29; rules in `AGENTS.md`).
 - PR description: what, why, how verified, version bump, anything guessed.
 

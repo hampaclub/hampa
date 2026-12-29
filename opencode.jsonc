@@ -8,7 +8,33 @@
   // in auto-approve mode; "ask" waits for a human.
   "$schema": "https://opencode.ai/config.json",
   "instructions": ["CLAUDE.md"],
+
+  // Hampa's issues live in Lifous (project "Hampa"). Each person signs in with
+  // their own Lifous account (OAuth in the browser, no key in the repo).
+  "mcp": {
+    "lifous": {
+      "type": "remote",
+      "url": "https://www.lifous.com/api/mcp",
+      "enabled": true,
+    },
+  },
+
   "permission": {
+    // Lifous: the account also holds personal data (habits, notes, finance,
+    // health). Agents may read tasks and, after a human yes, move or complete
+    // them. Every other Lifous tool is blocked (AGENTS.md R12).
+    "lifous_*": "deny",
+    "lifous_get_profile": "allow",
+    "lifous_search_everything": "allow",
+    "lifous_list_projects": "allow",
+    "lifous_list_tasks": "allow",
+    "lifous_get_task": "allow",
+    "lifous_list_labels": "allow",
+    "lifous_list_task_types": "allow",
+    "lifous_list_archived_tasks": "allow",
+    "lifous_move_tasks": "ask",
+    "lifous_complete_task": "ask",
+
     "read": {
       "*": "allow",
       "*.env": "deny",

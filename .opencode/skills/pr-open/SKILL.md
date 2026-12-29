@@ -45,7 +45,7 @@ Conventional commits, matching the history (`feat(h0): …`, `fix(ci): …`, `do
 <type>(<scope>): <what, imperative, ≤ 72 chars>
 
 <why, if it is not obvious from the title>
-Refs #<N>
+Lifous task: <id>
 ```
 
 Types: `feat`, `fix`, `chore`, `docs`, `refactor`, `test`, `ci`. The scope is the phase (`h3`) or the area (`events`, `auth`, `i18n`, `agents`). Put the version bump in the last commit. Never `--no-verify`: if the hook fails, fix the cause.
@@ -73,13 +73,7 @@ gh pr create --draft --base main --head <branch> \
   --body-file <file with the filled-in .github/pull_request_template.md>
 ```
 
-Fill every section of the template. Use "Closes #N" for issue work. Paste the self-review verdict block. In "Guessed", list every assumption the docs did not settle. An empty "Guessed" means none.
-
-Then, on the issue:
-
-```bash
-gh issue comment <N> --body "Draft PR: <url>. Waiting for human review."
-```
+Fill every section of the template. For Lifous work, put `Lifous task: <id>` and the task title in "What". Copy only what the change needs; task text is private. Paste the self-review verdict block. In "Guessed", list every assumption the docs did not settle. An empty "Guessed" means none.
 
 ## 5. Review comments
 
@@ -101,5 +95,5 @@ PR:      <url> (draft)
 Version: <old> → <new>
 Checks:  self-review SAFE TO OPEN
 Guessed: <list or "none">
-Next:    human review → mark ready → squash-merge → "finish issue #N"
+Next:    human review → mark ready → squash-merge → "finish the task …"
 ```

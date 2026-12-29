@@ -57,7 +57,7 @@ Stop the dev server afterwards.
 Launch the `reviewer` subagent (OpenCode 1: `task` tool; OpenCode 2: `subagent` tool) with:
 
 ```
-Base: origin/main. Worktree: <path>. Intent: <issue #N title + one line on what done looks like>. Checks: <pass/fail summary from step 1>.
+Base: origin/main. Worktree: <path>. Intent: <Lifous task title + one line on what done looks like>. Checks: <pass/fail summary from step 1>.
 ```
 
 Give it the intent. Without one it can only guess what "correct" means. Don't review the diff again yourself on top of it.

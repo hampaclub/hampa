@@ -1,6 +1,6 @@
 ## What
 
-<!-- One or two lines. "Closes #N" for issue work. -->
+<!-- One or two lines. For Lifous work: "Lifous task: <id>" and its title. -->
 
 ## Why
 
