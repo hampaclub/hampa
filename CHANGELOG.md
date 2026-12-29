@@ -2,6 +2,12 @@
 
 All notable changes to HampaClub.com. Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), versions follow [semver](https://semver.org/).
 
+## [0.1.7] - 2026-12-29
+
+### Added
+
+- A testing strategy for the code (`docs/engineering/13-testing-strategy.md`) and a `testing` skill for agents: which tests to write, where they live, and how every feature gets its tests.
+
 ## [0.1.6] - 2026-12-29
 
 ### Fixed

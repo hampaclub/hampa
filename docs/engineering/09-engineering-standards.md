@@ -49,7 +49,9 @@ jobs:
     timeout-minutes: 10
     steps:
       - checkout · setup-node 22 (cache: pnpm) · pnpm i --frozen-lockfile
-      - pnpm lint && pnpm typecheck && pnpm test && pnpm check:i18n && pnpm build
+      - pnpm lint && pnpm typecheck && pnpm test && pnpm check:i18n
+      - start postgres:16 (only when code changed) · pnpm test:int
+      - pnpm build && pnpm test:smoke
 ```
 
 - **One job, PRs only** (no `push` trigger — Vercel builds `main` anyway).
@@ -63,14 +65,18 @@ Build with dummy env values in CI (`.env.ci` committed, no secrets) so `next bui
 
 ## Testing
 
-Thin and targeted, matching Vitest (+ `@testing-library/react` where needed). Priority:
+The full strategy, structure and conventions are in [13-testing-strategy.md](13-testing-strategy.md). In short:
 
-| Layer | What |
+| Kind | Required |
 |---|---|
-| Unit (must) | level curve, tier mapping, streak (year boundary, DST), idempotent awards, void nets zero, elder window, invite expiry, waitlist promotion order, QR token window, permission matrix (`can()` table-driven test) |
-| Integration (should) | tRPC routers against a local Postgres (`docker run postgres:16` or Supabase CLI) for: signup+approval, event register/waitlist, attendance → stats, erasure per-table rules |
-| E2E (few, Playwright, local only — not in CI) | invite → signup → approve → register → coach checklist → profile shows XP |
+| Unit (Vitest, `*.test.ts`) | Must: every rule and formula, the permission matrix, time windows |
+| Integration (Vitest + local Postgres, `*.int.test.ts`) | Must, and required in CI (decided 2026-12-29): every tRPC procedure and database service, races, row security, export and erasure |
+| Component (`*.test.tsx`, `@testing-library/react`) | Where a component has its own logic |
+| Smoke (`scripts/smoke.mts` after the build) | Headers, redirects, `noindex` |
+| E2E (Playwright, local only, not in CI) | One path: invite → signup → approve → register → coach checklist → profile shows XP |
 | Manual | RTL screens, PWA install, push on a real Android + iOS |
+
+Tests ship in the same PR as the feature; a bug fix starts with a failing test.
 
 ## Code style
 

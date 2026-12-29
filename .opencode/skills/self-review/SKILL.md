@@ -13,6 +13,7 @@ From the worktree:
 
 ```bash
 pnpm lint && pnpm typecheck && pnpm test && pnpm check:i18n && pnpm build && pnpm format:check
+pnpm test:int   # once the test database setup exists
 ```
 
 Any failure → **FIX FIRST**. Show the first error of each failing command. A docs-only diff (`docs/**`, `*.md`) needs only `pnpm format:check`.
@@ -35,6 +36,7 @@ Check each item. Every hit is a finding unless the task explains it:
 - [ ] **Server rules**: a mutation without `can()`. A Drizzle call in a router. Ledger writes outside `src/server/gamification`.
 - [ ] **Secrets & env**: a new env var missing from `.env.example` (or from `.env.ci` when the build needs it). `NEXT_PUBLIC_` on anything secret. `SUPABASE_SERVICE_ROLE_KEY` imported where client code can reach it.
 - [ ] **Personal data**: real names, emails or handles in fixtures or tests. `console.log` of user objects.
+- [ ] **Tests**: every acceptance line is proven by a test of the right kind, the per-procedure checklist in the `testing` skill is covered, and a bug fix has its reproducing test.
 - [ ] **Leftovers**: debug logs, commented-out code, TODOs without an issue number, unused files or exports your change created.
 - [ ] **Version**: `package.json` bumped and a `CHANGELOG.md` entry added (else `pr-open` adds them).
 - [ ] **Docs (R11)**: the handbook pages the change affects are updated, a new `docs/changes/YYYY-MM-DD-<slug>.md` exists and `docs/README.md` links to it. Missing → **FIX FIRST** (the `vault-docs` checklist).
