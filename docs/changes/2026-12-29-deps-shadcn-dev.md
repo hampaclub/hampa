@@ -3,7 +3,7 @@ title: shadcn and tw-animate-css become dev dependencies
 type: change
 date: "2026-12-29"
 version: "0.2.3"
-pr: ""
+pr: "https://github.com/hampaclub/hampa/pull/11"
 issue: ""
 tags: [change, dependencies, security]
 ---
