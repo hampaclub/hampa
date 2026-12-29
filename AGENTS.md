@@ -75,11 +75,21 @@ For a UI change, also run `pnpm dev` and check every touched route in `fa` (RTL)
 
 ### R9: Every PR
 
-A draft PR, one task, a `package.json` version bump, a `CHANGELOG.md` entry and the PR template filled in. Load **`pr-open`**. Before you push to an existing PR, check its state: `OPEN` → push; `MERGED` or `CLOSED` → new branch, new PR.
+A draft PR, one task, a `package.json` version bump, a `CHANGELOG.md` entry, the docs updated with a change note (R11) and the PR template filled in. Load **`pr-open`**. Before you push to an existing PR, check its state: `OPEN` → push; `MERGED` or `CLOSED` → new branch, new PR.
 
 ### R10: Stuck or about to make a big decision
 
 After two failed attempts at the same problem, before a plan that touches an "Ask first" area, or when two documents disagree: load **`advisor`**. Advice is input. A human still decides product questions.
+
+### R11: Docs first, docs always (the Obsidian vault)
+
+`docs/` is an Obsidian vault and the source of truth. Load **`vault-docs`**.
+
+- **Before any change**, read the vault: `docs/README.md`, the handbook pages for the area ("Where to look" below) and the recent notes in `docs/changes/`. Code that contradicts the docs is a question to ask, not a licence to follow the code.
+- **With every change** (feature, bug fix, chore, decision), in the **same PR**:
+  1. Update every handbook page whose behaviour, rule, table, flow or decision changed. Set its `updated:` date.
+  2. Add a change note `docs/changes/YYYY-MM-DD-<slug>.md` from `docs/templates/change-note.md`, and link it at the top of the "Change notes" list in `docs/README.md`.
+- A PR without a change note is not done. A typo fix is the only exception, and even it says "no change note: typo" in the PR.
 
 ## Skills (`.opencode/skills/`)
 
@@ -93,6 +103,7 @@ After two failed attempts at the same problem, before a plan that touches an "As
 | `db-migrations` | Any change in `src/db/` (schema, migration, seed, RLS) |
 | `i18n-rtl` | Any user-visible text or layout |
 | `advisor` | Stuck, unsure, or before a non-trivial plan |
+| `vault-docs` | Before any change (read the docs) and with every change (update the docs, add a change note) |
 
 ## Subagents (`.opencode/agents/`)
 
@@ -105,7 +116,7 @@ After two failed attempts at the same problem, before a plan that touches an "As
 
 | Task | Read first |
 |---|---|
-| Any task | `CLAUDE.md`, `docs/engineering/01-product-scope.md`, the phase in `10-build-plan.md` |
+| Any task | `docs/README.md` (vault home), `CLAUDE.md`, `docs/engineering/01-product-scope.md`, the phase in `10-build-plan.md`, recent `docs/changes/` |
 | Roles, invites, approval, `can()` | `02-roles-and-permissions.md` |
 | Tables, columns, queries | `03-data-model.md` |
 | A feature's flow and acceptance criteria | `04-features-phase-1.md` |

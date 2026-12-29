@@ -56,7 +56,7 @@ Do all further work inside the worktree. Best: the human starts a session there 
 
 ## 4. Read before you write
 
-Always: `CLAUDE.md`, `docs/engineering/01-product-scope.md`, and the phase section of `10-build-plan.md` if the task belongs to one. Then the files for the area, from the "Where to look" table in `AGENTS.md`. Read the existing code you will change, and the nearest similar code, before writing new code.
+Load `vault-docs` and do its step 1 (vault home, area pages, recent `docs/changes/` notes). Always: `CLAUDE.md`, `docs/engineering/01-product-scope.md`, and the phase section of `10-build-plan.md` if the task belongs to one. Then the files for the area, from the "Where to look" table in `AGENTS.md`. Read the existing code you will change, and the nearest similar code, before writing new code.
 
 Check scope: if the task (or part of it) appears in `12-later-phases.md` or under "explicitly out" in `01-product-scope.md`, **stop and ask**.
 

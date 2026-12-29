@@ -2,7 +2,7 @@
 title: Claude Code Workflow
 type: standard
 status: locked
-updated: 2026-10-20
+updated: 2026-12-29
 ---
 
 # How to run a Claude Code session on Hampa
@@ -72,10 +72,10 @@ Acceptance flow driven through the UI against a local Postgres (and prod only af
 
 ## What not to put in prompts
 
-Re-explanations of the product · the big feature list (`12-later-phases.md`) · "make it production-ready" · real keys · more than one phase.
+Re-explanations of the product · the big feature list ([12-later-phases.md](12-later-phases.md)) · "make it production-ready" · real keys · more than one phase.
 
 ## Session end checklist
 
 1. PR open (after approval), version bumped, `CHANGELOG.md` updated.
-2. Append a dated line to `~/Areas/Communities/Hampa/changelog.md`; refresh `context.md` (current phase, what's open).
-3. Anything guessed or deferred → `12-later-phases.md` or the build plan's phase notes.
+2. Update the handbook pages the change affects and add a change note in `docs/changes/` (AGENTS.md R11).
+3. Anything guessed or deferred → [12-later-phases.md](12-later-phases.md) or the build plan's phase notes.

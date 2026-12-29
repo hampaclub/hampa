@@ -35,6 +35,8 @@ Add a section at the top of `CHANGELOG.md` (Keep a Changelog; date in `YYYY-MM-D
 
 When two open PRs bump the same version, the one that merges second rebases and takes the next number.
 
+Put the same version in the change note's `version:` (`vault-docs`). After the PR exists, put its URL in the note's `pr:` field and push that as a follow-up commit.
+
 ## 2. Commits
 
 Conventional commits, matching the history (`feat(h0): …`, `fix(ci): …`, `docs: …`, `chore: …`):

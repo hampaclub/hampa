@@ -146,3 +146,8 @@ vite.config.ts.timestamp-*
 next-env.d.ts
 # Agent worktrees (AGENTS.md R1)
 .worktrees/
+# Obsidian: share the vault settings, keep personal state (tabs, plugins, themes) local
+docs/.obsidian/*
+!docs/.obsidian/app.json
+!docs/.obsidian/templates.json
+.trash/

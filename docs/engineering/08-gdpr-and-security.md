@@ -2,7 +2,7 @@
 title: GDPR, Datenschutz & Security
 type: standard
 status: locked
-updated: 2026-10-20
+updated: 2026-12-29
 ---
 
 # GDPR / Datenschutz and security
@@ -56,7 +56,7 @@ Signup requires two separate, unticked checkboxes (rules, privacy) → two `cons
 | Right | Implementation |
 |---|---|
 | Access / portability (Art. 15, 20) | `account.export`: JSON of users, consents, registrations, attendances, matches, xp/gem ledgers, follows, notifications, preferences. Emailed link, 24h expiry, generated server-side |
-| Erasure (Art. 17) | `account.delete` self-service + admin erase (step-up). Rules per table in `03-data-model.md` → own content deleted, attendance/match/ledger rows kept but anonymised (needed for other members' consistent history; legal basis Art. 17(3)(b)/(f) is thin — the handbook position is: anonymisation of statistical rows is sufficient because no identifier remains) |
+| Erasure (Art. 17) | `account.delete` self-service + admin erase (step-up). Rules per table in [03-data-model.md](03-data-model.md) → own content deleted, attendance/match/ledger rows kept but anonymised (needed for other members' consistent history; legal basis Art. 17(3)(b)/(f) is thin — the handbook position is: anonymisation of statistical rows is sufficient because no identifier remains) |
 | Rectification | profile edit |
 | Objection to non-essential processing | notification preferences |
 
@@ -75,7 +75,7 @@ Erasure must complete in **one transaction**, delete the `auth.users` row via th
 
 ## Security
 
-1. **Server-side only awards.** XP/GEM/level/streak are never client-trusted (`05-gamification.md`).
+1. **Server-side only awards.** XP/GEM/level/streak are never client-trusted ([05-gamification.md](05-gamification.md)).
 2. **RLS on every table, deny-all**, so the anon key is harmless; service-role key only in server code; never in `NEXT_PUBLIC_*`.
 3. **Public repo hygiene:** `.env*` ignored, `gitleaks` pre-commit hook (local, free), no secrets in CI (CI needs none — it runs lint/typecheck/test/build with dummy env).
 4. **Authorization:** one `can()` helper; every mutation calls it; admin erase and role changes need step-up auth.

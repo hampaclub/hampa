@@ -1,0 +1,10 @@
+{
+  "useMarkdownLinks": true,
+  "newLinkFormat": "relative",
+  "alwaysUpdateLinks": true,
+  "newFileLocation": "folder",
+  "newFileFolderPath": "changes",
+  "attachmentFolderPath": "attachments",
+  "showFrontmatter": true,
+  "strictLineBreaks": false
+}

@@ -2,7 +2,7 @@
 title: Roles & Permissions
 type: reference
 status: locked
-updated: 2026-10-20
+updated: 2026-12-29
 ---
 
 # Roles and permissions
@@ -27,7 +27,7 @@ A sport **must** have ≥1 coach to be `active`. When the last coach is removed 
 
 ## Computed status
 
-| Status | Rule (configurable, see `05-gamification.md`) | Grants |
+| Status | Rule (configurable, see [05-gamification.md](05-gamification.md)) | Grants |
 |---|---|---|
 | `elder` | ≥ 10 recorded attendances in the last 180 days | Approve pending signups |
 

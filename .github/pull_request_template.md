@@ -10,6 +10,7 @@
 
 - [ ] `pnpm lint && pnpm typecheck && pnpm test && pnpm check:i18n && pnpm build`
 - [ ] Touched routes checked in `fa` and `en` at 375px (or: no UI change)
+- [ ] Docs: affected handbook pages updated, and a change note in `docs/changes/` linked from `docs/README.md`
 
 ## Version
 

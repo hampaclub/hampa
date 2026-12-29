@@ -46,6 +46,7 @@
       "db-migrations": "allow",
       "i18n-rtl": "allow",
       "advisor": "allow",
+      "vault-docs": "allow",
     },
     "task": "allow",
     "question": "allow",

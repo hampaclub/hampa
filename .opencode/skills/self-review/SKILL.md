@@ -37,6 +37,7 @@ Check each item. Every hit is a finding unless the task explains it:
 - [ ] **Personal data**: real names, emails or handles in fixtures or tests. `console.log` of user objects.
 - [ ] **Leftovers**: debug logs, commented-out code, TODOs without an issue number, unused files or exports your change created.
 - [ ] **Version**: `package.json` bumped and a `CHANGELOG.md` entry added (else `pr-open` adds them).
+- [ ] **Docs (R11)**: the handbook pages the change affects are updated, a new `docs/changes/YYYY-MM-DD-<slug>.md` exists and `docs/README.md` links to it. Missing → **FIX FIRST** (the `vault-docs` checklist).
 
 If the diff touches auth, permissions, data, uploads, cron, headers or env vars, also run the checklist in the `hampa-security` skill. If it touches `src/db/`, also run the checklist in `db-migrations`.
 

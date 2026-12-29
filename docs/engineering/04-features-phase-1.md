@@ -2,7 +2,7 @@
 title: Features — Phase 1
 type: spec
 status: locked
-updated: 2026-10-20
+updated: 2026-12-29
 ---
 
 # Phase 1 feature specs
@@ -69,7 +69,7 @@ Owner creates sports at `/admin/sports`; admin edits settings and assigns coache
 
 **Lifecycle**: `draft` → `published` → (`cancelled` | `completed`). `completed` set by coach ("Close event") or by cron 24h after `ends_at`. Cancelling notifies registrants with the reason.
 
-**Reminders**: 24h and 2h before `starts_at` to registered users (email + push per preferences). Implemented as a Vercel Cron running every hour (Hobby allows daily; see `06-architecture.md` for the workaround) — reminder idempotency via `notifications` rows keyed `(user, event, kind)`.
+**Reminders**: 24h and 2h before `starts_at` to registered users (email + push per preferences). Implemented as a Vercel Cron running every hour (Hobby allows daily; see [06-architecture.md](06-architecture.md) for the workaround) — reminder idempotency via `notifications` rows keyed `(user, event, kind)`.
 
 **Home (`/`)**: "This week in Hampa" — upcoming events in joined sports, then other sports; registered events highlighted; streak status strip.
 
@@ -96,7 +96,7 @@ Two sources, same table, same XP:
 
 Inside a completed-or-live event, coach taps "Record match": format (1v1/2v2/team), pick players from attendees, mark winners. Saves `matches` + `match_players`, awards `xp_match_win` to winners (idempotent per match+user). Editable within 48h by the recorder; deletion reverses XP. Shown on the event page and on player profiles ("matches won").
 
-## F9 — Gamification (see `05-gamification.md` for formulas)
+## F9 — Gamification (see [05-gamification.md](05-gamification.md) for formulas)
 
 - Per-sport XP → sport level.
 - Global XP (sum) → global level → tier.
