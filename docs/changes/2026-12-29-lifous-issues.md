@@ -3,7 +3,7 @@ title: Issues come from Lifous
 type: change
 date: "2026-12-29"
 version: "0.1.5"
-pr: ""
+pr: "https://github.com/hampaclub/hampa/pull/4"
 issue: ""
 tags: [change, agents, workflow]
 ---
