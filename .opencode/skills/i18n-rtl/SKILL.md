@@ -21,7 +21,7 @@ Source: `07-i18n.md`, plus the brand and tone section of `01-product-scope.md`.
 
 1. **Logical utilities only**: `ms- me- ps- pe- start- end- text-start text-end`. ESLint fails on `ml- mr- pl- pr- left- right-`.
 2. Icons that point somewhere (arrow, chevron, back) get `rtl:rotate-180`.
-3. Colours, spacing and radius come from `src/styles/tokens.css` and the Tailwind theme. No raw hex.
+3. Colours, spacing and radius come from `src/styles/tokens.css` and the Tailwind theme. No raw hex. Only the Hampa logo and colours (`docs/engineering/14-brand.md`): the yellow logo only on green or dark, khaki never as text.
 4. Radix and shadcn overlays (Sheet, Dropdown, Toast, Dialog): check their position in RTL, and pass `dir` where Radix supports it.
 5. Failure states are calm: no red, punitive screens.
 6. Fonts are chosen by `html[lang]` in CSS. Don't set fonts per component.

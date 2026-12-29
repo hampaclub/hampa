@@ -1,39 +1,44 @@
 /*
  * Hampa design tokens. Components use only these semantic names (09 §3: no raw hex).
- * Palette comes from the logo: deep green #00574B and sun yellow #FFD500, on warm neutrals.
+ * The brand palette and how it may be used: docs/engineering/14-brand.md. Keep the four
+ * --brand-* values in sync with src/lib/brand.ts (a test checks it).
+ * Every other value below is one of the four, or a tint/shade mixed from them in sRGB,
+ * chosen so text pairs pass WCAG AA (contrast ratios noted where it matters).
  * Brand rule (01-product-scope): failure states are never red or punitive, so the
- * "destructive" slot is a soft terracotta-amber, not alarm red.
+ * "destructive" slot is a soft terracotta-amber, the only colour outside the palette.
  */
 
 :root {
-  --brand-green: oklch(0.409 0.075 179.2);
-  --brand-sun: oklch(0.883 0.181 94.5);
+  --brand-yellow: #ffd401;
+  --brand-green: #005246;
+  --brand-cream: #ffefca;
+  --brand-khaki: #b39f6b;
 
-  --background: oklch(0.985 0.008 85);
-  --foreground: oklch(0.24 0.025 175);
-  --card: oklch(0.995 0.004 85);
+  --background: #fff8e7; /* cream 45% + white */
+  --foreground: #00312a; /* green 60% + black; 13.5:1 on background */
+  --card: #fffdf7;
   --card-foreground: var(--foreground);
-  --popover: oklch(0.995 0.004 85);
+  --popover: #fffdf7;
   --popover-foreground: var(--foreground);
   --primary: var(--brand-green);
-  --primary-foreground: oklch(0.985 0.008 85);
-  --secondary: oklch(0.95 0.018 170);
-  --secondary-foreground: oklch(0.3 0.05 178);
-  --muted: oklch(0.955 0.01 85);
-  --muted-foreground: oklch(0.5 0.02 170);
-  --accent: oklch(0.95 0.07 95);
-  --accent-foreground: oklch(0.3 0.05 80);
+  --primary-foreground: var(--brand-cream); /* 8:1 */
+  --secondary: var(--brand-cream);
+  --secondary-foreground: var(--brand-green); /* 8:1 */
+  --muted: #fff4da;
+  --muted-foreground: #517557; /* green 55% + khaki; 4.9:1 on background */
+  --accent: var(--brand-yellow);
+  --accent-foreground: var(--foreground); /* 10:1 */
   --destructive: oklch(0.62 0.13 55);
-  --border: oklch(0.9 0.012 85);
-  --input: oklch(0.9 0.012 85);
-  --ring: oklch(0.55 0.08 179);
+  --border: #ddd0af; /* khaki 45% on background; decorative only, never text */
+  --input: #ddd0af;
+  --ring: var(--brand-green);
   --chart-1: var(--brand-green);
-  --chart-2: oklch(0.8 0.16 95);
-  --chart-3: oklch(0.6 0.08 179);
-  --chart-4: oklch(0.7 0.1 60);
-  --chart-5: oklch(0.5 0.03 85);
+  --chart-2: var(--brand-yellow);
+  --chart-3: var(--brand-khaki);
+  --chart-4: #517557;
+  --chart-5: #ddd0af;
   --radius: 0.75rem;
-  --sidebar: oklch(0.975 0.01 85);
+  --sidebar: #fff4da;
   --sidebar-foreground: var(--foreground);
   --sidebar-primary: var(--primary);
   --sidebar-primary-foreground: var(--primary-foreground);
@@ -43,32 +48,33 @@
   --sidebar-ring: var(--ring);
 }
 
+/* Also used on brand surfaces (the green header) in light mode: see 14-brand.md. */
 .dark {
-  --background: oklch(0.19 0.022 178);
-  --foreground: oklch(0.95 0.01 85);
-  --card: oklch(0.23 0.026 178);
+  --background: #00211c; /* green 40% + black */
+  --foreground: var(--brand-cream); /* 15:1 */
+  --card: #002d27;
   --card-foreground: var(--foreground);
-  --popover: oklch(0.23 0.026 178);
+  --popover: #002d27;
   --popover-foreground: var(--foreground);
-  /* On dark green the sun yellow carries the brand; green would vanish. */
-  --primary: var(--brand-sun);
-  --primary-foreground: oklch(0.25 0.04 178);
-  --secondary: oklch(0.28 0.03 178);
-  --secondary-foreground: oklch(0.93 0.015 85);
-  --muted: oklch(0.27 0.025 178);
-  --muted-foreground: oklch(0.74 0.02 170);
-  --accent: oklch(0.33 0.05 178);
-  --accent-foreground: oklch(0.95 0.01 85);
+  /* On dark green the yellow carries the brand; green would vanish. */
+  --primary: var(--brand-yellow);
+  --primary-foreground: var(--brand-green); /* 6.4:1 */
+  --secondary: var(--brand-cream);
+  --secondary-foreground: var(--brand-green); /* 8:1 */
+  --muted: #00312a;
+  --muted-foreground: #cabc97; /* khaki 70% + white; 4.9:1 on brand green, 9:1 on background */
+  --accent: var(--brand-green);
+  --accent-foreground: var(--brand-cream); /* 8:1 */
   --destructive: oklch(0.76 0.12 62);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.75 0.12 95);
-  --chart-1: var(--brand-sun);
-  --chart-2: oklch(0.65 0.09 179);
-  --chart-3: oklch(0.8 0.08 170);
-  --chart-4: oklch(0.75 0.11 60);
-  --chart-5: oklch(0.6 0.02 85);
-  --sidebar: oklch(0.21 0.024 178);
+  --border: rgb(255 239 202 / 14%);
+  --input: rgb(255 239 202 / 18%);
+  --ring: var(--brand-yellow);
+  --chart-1: var(--brand-yellow);
+  --chart-2: var(--brand-cream);
+  --chart-3: var(--brand-khaki);
+  --chart-4: #cabc97;
+  --chart-5: #407d74;
+  --sidebar: #002d27;
   --sidebar-foreground: var(--foreground);
   --sidebar-primary: var(--primary);
   --sidebar-primary-foreground: var(--primary-foreground);

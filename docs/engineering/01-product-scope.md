@@ -17,6 +17,8 @@ updated: 2026-12-29
 
 ## Brand & tone (binding for all UI copy)
 
+Logo and colours: [14-brand.md](14-brand.md).
+
 Warm, calm, human, inclusive. "Small steps matter." "You don't have to do it alone."
 Never: hustle, shaming, "no excuses". Failure states are never red/punitive — a broken streak is a quiet reset, not a scolding.
 

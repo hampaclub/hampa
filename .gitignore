@@ -151,3 +151,5 @@ docs/.obsidian/*
 !docs/.obsidian/app.json
 !docs/.obsidian/templates.json
 .trash/
+# Hand-over folder for design files (not tracked)
+.design-inbox/

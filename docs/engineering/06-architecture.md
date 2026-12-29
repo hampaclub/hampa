@@ -50,6 +50,7 @@ hampa/
 │  │  ├─ api/health/route.ts
 │  │  ├─ checkin/[eventId]/[token]/route.ts   ← QR landing (redirects into [locale])
 │  │  └─ manifest.ts, sw.ts
+│  ├─ assets/brand/ (the official logo, see 14-brand.md)
 │  ├─ components/ (ui/ = shadcn, feature folders beside)
 │  ├─ db/ (schema/*.ts, migrations/, seed.ts, client.ts)
 │  ├─ server/

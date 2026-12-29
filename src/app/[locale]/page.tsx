@@ -1,4 +1,5 @@
 import { useTranslations } from "next-intl";
+import { HampaLogo } from "@/components/brand/hampa-logo";
 import { LocaleSwitcher } from "@/components/locale-switcher";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { APP_VERSION } from "@/lib/version";
@@ -9,9 +10,14 @@ export default function HomePage() {
 
   return (
     <>
-      <header className="flex items-center justify-between gap-3 px-4 py-3 sm:px-6">
-        <LocaleSwitcher />
-        <ThemeToggle />
+      {/* Brand surface: green in both themes, so the yellow logo always reads.
+          `dark` gives its controls the dark-theme tokens (14-brand.md). */}
+      <header className="dark flex flex-wrap items-center justify-between gap-3 bg-brand-green px-4 py-3 text-foreground sm:px-6">
+        <HampaLogo alt={t("meta.title")} className="h-7 w-auto sm:h-9" eager />
+        <div className="flex items-center gap-2">
+          <LocaleSwitcher />
+          <ThemeToggle />
+        </div>
       </header>
 
       <main className="flex flex-1 flex-col items-center justify-center px-4 py-16 text-center sm:px-6">

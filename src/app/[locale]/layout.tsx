@@ -3,6 +3,7 @@ import { NextIntlClientProvider } from "next-intl";
 import { getTranslations } from "next-intl/server";
 import { requireLocale } from "@/i18n/locale";
 import { directionOf, routing } from "@/i18n/routing";
+import { BRAND, BRAND_DARK_BACKGROUND } from "@/lib/brand";
 import { inter, vazirmatn } from "@/lib/fonts";
 import { themeInitScript } from "@/lib/theme";
 import "@/styles/globals.css";
@@ -24,8 +25,8 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#00574b" },
-    { media: "(prefers-color-scheme: dark)", color: "#0f2522" },
+    { media: "(prefers-color-scheme: light)", color: BRAND.green },
+    { media: "(prefers-color-scheme: dark)", color: BRAND_DARK_BACKGROUND },
   ],
 };
 

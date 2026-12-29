@@ -2,6 +2,17 @@
 
 All notable changes to HampaClub.com. Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), versions follow [semver](https://semver.org/).
 
+## [0.2.0] - 2026-12-29
+
+### Added
+
+- The Hampa logo in the header, on a green band that reads well in light and dark mode.
+- The official Hampa colours everywhere: yellow, green, cream and khaki, with readable text in both themes.
+
+### Changed
+
+- The app icon and the browser bar use the exact Hampa green and yellow.
+
 ## [0.1.8] - 2026-12-29
 
 ### Added

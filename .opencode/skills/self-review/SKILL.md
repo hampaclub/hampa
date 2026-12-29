@@ -31,7 +31,7 @@ Check each item. Every hit is a finding unless the task explains it:
 - [ ] **Scope**: files that the task does not need. Lockfile changes without a `package.json` change.
 - [ ] **Types**: `any`, `as unknown as`, `@ts-ignore`, `@ts-expect-error`, `eslint-disable` without a `// why:` comment.
 - [ ] **RTL**: `ml- mr- pl- pr- left- right- text-left text-right` (lint catches most). Direction icons without `rtl:rotate-180`.
-- [ ] **Tokens**: raw hex or rgb colours in components (use `tokens.css`).
+- [ ] **Brand**: raw hex, rgb or Tailwind palette colours in components (use `tokens.css`); the logo off `<HampaLogo>`, on a light background, or altered; yellow text on light; khaki text (`14-brand.md`).
 - [ ] **Text**: user-visible strings not in `src/i18n/messages/*.json`.
 - [ ] **Server rules**: a mutation without `can()`. A Drizzle call in a router. Ledger writes outside `src/server/gamification`.
 - [ ] **Secrets & env**: a new env var missing from `.env.example` (or from `.env.ci` when the build needs it). `NEXT_PUBLIC_` on anything secret. `SUPABASE_SERVICE_ROLE_KEY` imported where client code can reach it.
