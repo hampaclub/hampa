@@ -3,7 +3,7 @@ title: Testing roadmap per phase
 type: change
 date: "2026-12-29"
 version: "0.1.8"
-pr: ""
+pr: "https://github.com/hampaclub/hampa/pull/7"
 issue: ""
 tags: [change, testing]
 ---
