@@ -11,7 +11,7 @@ updated: 2026-12-29
 
 1. TypeScript strict; no `any` to silence errors; no disabled lint rule without a `// why:` comment.
 2. **Typecheck + lint + tests + build pass locally before "done".** Then boot `next dev` and smoke the routes the change touched, in `fa` and one LTR locale, at 375px.
-3. Semantic tokens only in components (colours, spacing, radius from `tokens.css` / Tailwind theme). No raw hex.
+3. Semantic tokens only in components (colours, spacing, radius from `tokens.css` / Tailwind theme). No raw hex. Colours and the logo follow [14-brand.md](14-brand.md).
 4. No new dependency outside [06-architecture.md](06-architecture.md) without asking.
 5. Schema lives in `src/db/schema`; never create or alter tables in the Supabase dashboard.
 6. Logical CSS properties only (RTL). `ml-`/`mr-`/`pl-`/`pr-`/`left-`/`right-` fail lint.
