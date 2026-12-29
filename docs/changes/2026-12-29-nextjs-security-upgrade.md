@@ -3,7 +3,7 @@ title: Next.js security upgrade to 16.4.6
 type: change
 date: "2026-12-29"
 version: "0.2.1"
-pr: ""
+pr: "https://github.com/hampaclub/hampa/pull/9"
 issue: "Lifous: Chore — Upgrade Next.js (security warning)"
 tags: [change, security, dependencies]
 ---
