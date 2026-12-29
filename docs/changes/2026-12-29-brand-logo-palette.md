@@ -3,7 +3,7 @@ title: Hampa logo and colour palette
 type: change
 date: "2026-12-29"
 version: "0.2.0"
-pr: ""
+pr: "https://github.com/hampaclub/hampa/pull/8"
 issue: ""
 tags: [change, brand, design]
 ---
