@@ -1,0 +1,197 @@
+{
+  // Agent rules: AGENTS.md. Product and stack: CLAUDE.md (loaded below, because
+  // OpenCode only falls back to CLAUDE.md in a directory without an AGENTS.md).
+  //
+  // V1 permission format on purpose: OpenCode 1 and 2 both read it (V2 converts it
+  // in memory). Within each tool the LAST matching pattern wins, so every block is
+  // broad rule → allows → hard denies. "deny" is never prompted and still applies
+  // in auto-approve mode; "ask" waits for a human.
+  "$schema": "https://opencode.ai/config.json",
+  "instructions": ["CLAUDE.md"],
+  "permission": {
+    "read": {
+      "*": "allow",
+      "*.env": "deny",
+      "*.env.*": "deny",
+      "*.env.example": "allow",
+      "*.env.ci": "allow",
+      "*/.ssh/*": "deny",
+      "*/.config/gh/*": "deny",
+    },
+    "edit": {
+      "*": "allow",
+      "*.env": "deny",
+      "*.env.*": "deny",
+      "*.env.example": "allow",
+      "*.env.ci": "ask",
+      // The guard rails themselves: an agent never loosens them on its own
+      "*opencode.jsonc": "ask",
+      "*.opencode/agents/*": "ask",
+      "*.github/workflows/*": "ask",
+      "*.husky/*": "ask",
+      "*.git/*": "deny",
+    },
+    "glob": "allow",
+    "grep": "allow",
+    "list": "allow",
+    // Repo skills load freely. Skills from your global config (other projects,
+    // other employers) ask first, so their content never slips into a Hampa session.
+    "skill": {
+      "*": "ask",
+      "task-start": "allow",
+      "self-review": "allow",
+      "pr-open": "allow",
+      "task-finish": "allow",
+      "hampa-security": "allow",
+      "db-migrations": "allow",
+      "i18n-rtl": "allow",
+      "advisor": "allow",
+    },
+    "task": "allow",
+    "question": "allow",
+    "todowrite": "allow",
+    "todoread": "allow",
+    "webfetch": "allow",
+    "websearch": "allow",
+
+    // Nothing outside this repository: other projects, companies and accounts on
+    // the same machine stay invisible to a Hampa session. Temp dirs only.
+    "external_directory": {
+      "*": "deny",
+      "/tmp/*": "allow",
+      "/private/tmp/*": "allow",
+      "/var/folders/*": "allow",
+      "/private/var/folders/*": "allow",
+      // OpenCode's own store for long tool output
+      "~/.local/share/opencode/tool-output/*": "allow",
+    },
+
+    "bash": {
+      "*": "ask",
+
+      // Read-only inspection
+      "ls *": "allow",
+      "cat *": "allow",
+      "head *": "allow",
+      "tail *": "allow",
+      "wc *": "allow",
+      "rg *": "allow",
+      "grep *": "allow",
+      "find *": "allow",
+      "diff *": "allow",
+      "sort *": "allow",
+      "pwd": "allow",
+      "which *": "allow",
+      "date *": "allow",
+      "curl -s http://localhost:*": "allow",
+      "curl -sS http://localhost:*": "allow",
+
+      // Project checks (CLAUDE.md "Commands")
+      "pnpm lint*": "allow",
+      "pnpm typecheck*": "allow",
+      "pnpm test*": "allow",
+      "pnpm check:i18n*": "allow",
+      "pnpm build*": "allow",
+      "pnpm format*": "allow",
+      "pnpm dev*": "allow",
+      "pnpm exec prettier *": "allow",
+      "pnpm exec eslint *": "allow",
+      "pnpm exec vitest *": "allow",
+      "pnpm install --frozen-lockfile*": "allow",
+      "pnpm db:generate*": "allow",
+      // A new dependency needs a human yes (06-architecture.md); migrate/seed must
+      // only ever hit a local Postgres, so a human checks the target first.
+      "pnpm add *": "ask",
+      "pnpm db:migrate*": "ask",
+      "pnpm db:seed*": "ask",
+
+      // Git: branch work is free; the denies below block main and history rewrites
+      "git status*": "allow",
+      "git log*": "allow",
+      "git diff*": "allow",
+      "git show*": "allow",
+      "git branch*": "allow",
+      "git rev-parse*": "allow",
+      "git merge-base*": "allow",
+      "git fetch*": "allow",
+      "git remote*": "allow",
+      "git switch*": "allow",
+      "git worktree list*": "allow",
+      "git worktree add *": "allow",
+      "git worktree prune*": "allow",
+      "git add *": "allow",
+      "git commit *": "allow",
+      "git push *": "allow",
+      "git rebase origin/main*": "allow",
+
+      // GitHub: read freely, claim issues, open DRAFT PRs only
+      "gh issue view *": "allow",
+      "gh issue list*": "allow",
+      "gh issue edit *": "allow",
+      "gh issue comment *": "allow",
+      "gh label create *": "allow",
+      "gh pr view *": "allow",
+      "gh pr list*": "allow",
+      "gh pr diff *": "allow",
+      "gh pr checks *": "allow",
+      "gh pr comment *": "allow",
+      "gh pr create *": "ask",
+      "gh pr create *--draft*": "allow",
+      "gh pr ready *": "ask",
+
+      // ---- Hard denies (keep last) ----
+
+      // main only changes when a human merges a reviewed PR on GitHub
+      "git push * main": "deny",
+      "git push * main *": "deny",
+      "git push *:main*": "deny",
+      "git push *--force*": "deny",
+      "git push * -f*": "deny",
+      "git push -f*": "deny",
+      "git push * +*": "deny",
+      "git push *--delete*": "deny",
+      "git push *--mirror*": "deny",
+      "git push *--tags*": "deny",
+      "git tag*": "deny",
+      "git reset --hard*": "deny",
+      "git clean *": "deny",
+      "git filter-*": "deny",
+      "*--no-verify*": "deny",
+      "gh pr merge*": "deny",
+      "gh repo *": "deny",
+      "gh secret*": "deny",
+      "gh variable*": "deny",
+      "gh auth token*": "deny",
+      "gh release*": "deny",
+      "gh api *-X *": "deny",
+      "gh api *--method*": "deny",
+
+      // Production (Vercel, Supabase) is never touched by an agent
+      "vercel*": "deny",
+      "*npx vercel*": "deny",
+      "*pnpm dlx vercel*": "deny",
+      "supabase link*": "deny",
+      "supabase db push*": "deny",
+      "supabase secrets*": "deny",
+      "supabase * --linked*": "deny",
+      "supabase * --db-url*": "deny",
+      "*supabase.co*": "deny",
+      "*pooler.supabase.com*": "deny",
+
+      // Secrets: no env files or shell environment through the shell
+      "*.env.local*": "deny",
+      "*.env.production*": "deny",
+      "*.env.development*": "deny",
+      "printenv*": "deny",
+      "env": "deny",
+      "*/.ssh/*": "deny",
+      "*/.config/gh/*": "deny",
+
+      // Plain destructive commands
+      "sudo *": "deny",
+      "rm -rf /*": "deny",
+      "rm -rf ~*": "deny",
+      "rm -rf .git*": "deny",
+    },
+  },
+}

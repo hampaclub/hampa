@@ -33,7 +33,7 @@ Product context (community, people, Verein plans) lives one level up in `../mast
 
 1. **Phase 1 = web PWA only.** Native iOS/Android come later on the same API (`12-later-phases.md`).
 2. **Phase 1 scope = events + profiles + gamification + invite-only membership.** No feed, no chat, no activity logging, no health section, no badges wall. Chat stays in Telegram.
-3. **Stack:** Next.js (App Router) · TypeScript · Tailwind + shadcn/ui · tRPC · Drizzle · Supabase (Auth + Postgres + Storage, **eu-central-1**) · Vercel (**fra1**) · Resend · GitHub. Single repo `SiaExplains/hampa`.
+3. **Stack:** Next.js (App Router) · TypeScript · Tailwind + shadcn/ui · tRPC · Drizzle · Supabase (Auth + Postgres + Storage, **eu-central-1**) · Vercel (**fra1**) · Resend · GitHub. Single repo `hampaclub/hampa`.
 4. **Persian is the default locale**, RTL-first. English and German are full equals in the UI.
 5. **XP, GEMs, levels and streaks are computed server-side only.** No client can award itself anything.
 6. **Membership is invite-only.** A regular member's invitee needs approval by an elder, coach, admin or owner. Admin/owner invites and the founding link skip approval.

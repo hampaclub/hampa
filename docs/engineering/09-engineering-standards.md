@@ -28,7 +28,7 @@ updated: 2026-10-20
 
 - `main` is deployable. **Never commit to `main` directly.**
 - Branch `feat/h3-events`, `fix/…`, `chore/…` → PR → Vercel preview → review → squash-merge.
-- Commit/push/merge only after Siavash explicitly says so (three stops: plan → review → git).
+- Agents may commit, push their own branch and open a **draft** PR on their own. A plan → "go" stop stays for schema, auth/permissions, gamification, new dependencies and CI/agent config. Marking ready and merging are human-only (decided 2026-12-29; rules in `AGENTS.md`).
 - PR description: what, why, how verified, version bump, anything guessed.
 
 ## CI budget (GitHub Actions)

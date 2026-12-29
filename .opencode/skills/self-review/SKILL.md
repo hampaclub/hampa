@@ -1,0 +1,79 @@
+---
+name: self-review
+description: Check your own Hampa branch before pushing or opening a PR. Runs lint, typecheck, tests, i18n check, build and format check, smoke-tests touched routes in fa and en, scans the diff for repo-specific mistakes, runs the read-only reviewer subagent, and returns one verdict, SAFE TO OPEN or FIX FIRST. Use for "check my work", "is this ready", "review my branch", and always before pr-open.
+---
+
+# self-review
+
+Answers one question: **can a human safely review and merge this?** This skill reports problems. It does not fix them: fix, then run it again.
+
+## 1. Checks
+
+From the worktree:
+
+```bash
+pnpm lint && pnpm typecheck && pnpm test && pnpm check:i18n && pnpm build && pnpm format:check
+```
+
+Any failure → **FIX FIRST**. Show the first error of each failing command. A docs-only diff (`docs/**`, `*.md`) needs only `pnpm format:check`.
+
+## 2. Diff scan
+
+```bash
+git fetch origin main
+git diff --stat origin/main...HEAD
+git diff origin/main...HEAD
+```
+
+Check each item. Every hit is a finding unless the task explains it:
+
+- [ ] **Scope**: files that the task does not need. Lockfile changes without a `package.json` change.
+- [ ] **Types**: `any`, `as unknown as`, `@ts-ignore`, `@ts-expect-error`, `eslint-disable` without a `// why:` comment.
+- [ ] **RTL**: `ml- mr- pl- pr- left- right- text-left text-right` (lint catches most). Direction icons without `rtl:rotate-180`.
+- [ ] **Tokens**: raw hex or rgb colours in components (use `tokens.css`).
+- [ ] **Text**: user-visible strings not in `src/i18n/messages/*.json`.
+- [ ] **Server rules**: a mutation without `can()`. A Drizzle call in a router. Ledger writes outside `src/server/gamification`.
+- [ ] **Secrets & env**: a new env var missing from `.env.example` (or from `.env.ci` when the build needs it). `NEXT_PUBLIC_` on anything secret. `SUPABASE_SERVICE_ROLE_KEY` imported where client code can reach it.
+- [ ] **Personal data**: real names, emails or handles in fixtures or tests. `console.log` of user objects.
+- [ ] **Leftovers**: debug logs, commented-out code, TODOs without an issue number, unused files or exports your change created.
+- [ ] **Version**: `package.json` bumped and a `CHANGELOG.md` entry added (else `pr-open` adds them).
+
+If the diff touches auth, permissions, data, uploads, cron, headers or env vars, also run the checklist in the `hampa-security` skill. If it touches `src/db/`, also run the checklist in `db-migrations`.
+
+## 3. Smoke test (UI or route changes)
+
+```bash
+pnpm dev   # in the background
+curl -sS http://localhost:3000/api/health
+```
+
+Open every route the change touches in `/fa/…` and `/en/…` at **375 px** wide (browser tool if available), in light and dark. Look for broken RTL, overflow, untranslated keys and red or punitive failure states. If you have no browser, say so in the verdict: "smoke: HTTP only, no visual check".
+
+Stop the dev server afterwards.
+
+## 4. Reviewer subagent
+
+Launch the `reviewer` subagent (OpenCode 1: `task` tool; OpenCode 2: `subagent` tool) with:
+
+```
+Base: origin/main. Worktree: <path>. Intent: <issue #N title + one line on what done looks like>. Checks: <pass/fail summary from step 1>.
+```
+
+Give it the intent. Without one it can only guess what "correct" means. Don't review the diff again yourself on top of it.
+
+## 5. Verdict
+
+```
+## Self-review: <branch>
+
+VERDICT: SAFE TO OPEN | FIX FIRST
+
+checks:   lint ✓ typecheck ✓ test ✓ i18n ✓ build ✓ format ✓
+diff:     <n> files, <findings from step 2 or "clean">
+smoke:    fa ✓ en ✓ at 375px | HTTP only | not needed
+reviewer: <n> BLOCKER, <n> MAJOR, <n> MINOR (list BLOCKER/MAJOR with where + fix)
+
+Next: <one thing>
+```
+
+**SAFE TO OPEN** only when every check passes, the reviewer reports no BLOCKER and no MAJOR, and the smoke test passed (or was not needed). Then load `pr-open`.
