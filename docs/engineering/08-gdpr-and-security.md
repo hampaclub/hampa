@@ -60,7 +60,7 @@ Signup requires two separate, unticked checkboxes (rules, privacy) → two `cons
 | Rectification | profile edit |
 | Objection to non-essential processing | notification preferences |
 
-Erasure must complete in **one transaction**, delete the `auth.users` row via the admin API, sign out all sessions, and send a plain confirmation email to the pre-deletion address (then forget it).
+Erasure has two steps. (1) One database transaction applies every per-table rule in [03-data-model.md](03-data-model.md) and sets `status = deleted`; from commit, every request from that account is refused. (2) The server then hard-deletes the `auth.users` row via the admin API (removing sessions and refresh tokens), deletes the avatar, and sends a plain confirmation email to the pre-deletion address (then forgets it). Step 2 is idempotent; the nightly cron retries it until no auth row remains for a deleted user. A database transaction can't include the admin API call, so the database step runs first: if step 2 fails, the member is already blocked and anonymised, and the retry finishes the job.
 
 ## Retention
 

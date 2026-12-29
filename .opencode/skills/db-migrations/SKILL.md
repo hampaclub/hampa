@@ -71,7 +71,7 @@ Run it twice from an empty DB and once on top of the previous `main` schema. Bot
 
 ### 7. GDPR follow-up
 
-A new personal-data column or table → export, erasure and retention (`hampa-security` section G). The erasure must still complete in **one transaction**.
+A new personal-data column or table → export, erasure and retention (`hampa-security` section G). The database step of erasure must still complete in **one transaction**; the auth user is deleted afterwards (`08-gdpr-and-security.md`, two steps).
 
 ## PR notes (in "Risk / rollback")
 

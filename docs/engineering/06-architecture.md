@@ -20,7 +20,7 @@ Deliberately the FocusCrew stack minus everything Hampa doesn't need (no shared 
 | API | **tRPC v11** in `app/api/trpc/[trpc]/route.ts` + React Query | end-to-end types; the mobile app will consume the same router later |
 | Validation | **zod** schemas in `src/lib/validation/` | single source for forms + API |
 | DB | **Supabase Postgres (eu-central-1, Frankfurt)**, **Drizzle ORM** with `postgres-js` | Transaction pooler `:6543` for the app (`DATABASE_URL`), direct `:5432` for migrations (`DIRECT_URL`) |
-| Auth | **Supabase Auth** via `@supabase/ssr` | email+password, magic link; Google OAuth later by dashboard toggle. `public.users.id` FK → `auth.users.id`, row created by a Postgres trigger |
+| Auth | **Supabase Auth** via `@supabase/ssr` | email+password, magic link; Google OAuth later by dashboard toggle. `public.users.id` = `auth.users.id` (same uuid, no FK constraint: the public row outlives the auth row on erasure), row created by a Postgres trigger |
 | Storage | **Supabase Storage** buckets `avatars` (public read, 2 MB), `documents` (public read, rules PDFs) | created via migration SQL, not the dashboard |
 | Email | **Resend** + React Email templates | auth mails (custom SMTP in Supabase → Resend), notifications |
 | Push | **Web Push** (`web-push` npm, VAPID) | PWA notifications on Android; iOS 16.4+ when installed to home screen |
@@ -101,7 +101,7 @@ Rules:
 
 | Cron | Route | Does |
 |---|---|---|
-| `0 3 * * *` daily | `/api/cron/nightly` | recompute stats for active users, elder flags, streak resets, close events ended >24h, expire invites, approver digest, **keep-alive query** |
+| `0 3 * * *` daily | `/api/cron/nightly` | recompute stats for active users, elder flags, streak resets, close events ended >24h, expire invites, approver digest, erasure retry, **keep-alive query** |
 | `0 * * * *` hourly (Pro only) | `/api/cron/reminders` | 24h/2h reminders |
 
 **Hobby workaround for reminders:** the nightly cron pre-computes every reminder due in the next 24h into `notifications` with a `deliver_at`; a lightweight **external pinger** (e.g. cron-job.org, free) hits `/api/cron/deliver` every 15 min with `CRON_SECRET`. If/when the project moves to Vercel Pro, switch to the hourly cron and drop the pinger. **Do not use GitHub Actions `schedule` for this.**
