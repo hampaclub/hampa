@@ -2,6 +2,12 @@
 
 All notable changes to HampaClub.com. Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), versions follow [semver](https://semver.org/).
 
+## [0.2.1] - 2026-12-29
+
+### Security
+
+- Next.js updated to 16.4.6, which fixes seven known security issues, including cache and cookie leaks.
+
 ## [0.2.0] - 2026-12-29
 
 ### Added
