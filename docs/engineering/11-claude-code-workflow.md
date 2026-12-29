@@ -35,15 +35,15 @@ Where docs conflict, 00-handbook-index.md wins, then the newest file.
 - Hampa is not a legal entity; legal pages name the owner personally.
 
 ## Repo & access
-- github.com/SiaExplains/hampa (public). Branch per phase: feat/h3-events → PR to main. Never commit to main.
+- github.com/hampaclub/hampa (public). Branch per phase: feat/h3-events → PR to main. Never commit to main.
 - You have no production secrets. Keep .env.example with NAMES only. If a step needs a real key, stop and say which.
 - Local clone: ~/Areas/Communities/Hampa/hampa-src (excluded from Syncthing).
 
-## Working agreement (three approval stops)
-1. Present a short plan for the phase → wait for "go".
+## Working agreement (AGENTS.md has the full rules)
+1. Own branch + worktree per task. Present a short plan → wait for "go" when the task touches schema, auth/permissions, gamification, a new dependency or CI/agent config.
 2. Build. Lint + typecheck + test + check:i18n + build must pass. Boot `pnpm dev` and smoke the touched routes in fa and en at 375px.
-3. Show results (what changed, acceptance test output, screenshots) → wait for review.
-4. Only on explicit confirmation: commit, push, open PR. Never merge yourself.
+3. Commit, push your branch and open a DRAFT PR with the results (what changed, acceptance output, screenshots) → wait for review.
+4. Never merge, never mark the PR ready, never push to main.
 - Bump package.json version (semver) and add a CHANGELOG.md line in every PR.
 - Don't add dependencies outside 06-architecture.md without asking.
 - Don't build anything outside this session's phase, even if it's in Phase 1.

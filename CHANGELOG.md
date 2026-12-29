@@ -2,6 +2,20 @@
 
 All notable changes to HampaClub.com. Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), versions follow [semver](https://semver.org/).
 
+## [0.1.3] - 2026-12-29
+
+### Added
+
+- Rules for AI agents working on the code (`AGENTS.md`): every task on its own branch and draft pull request, no access to production, secrets or members' data.
+- Agent skills for starting a task, self-review, opening a pull request, cleaning up, security and GDPR review, database migrations, translations and right-to-left layout, and asking the advisor.
+- A read-only reviewer and a read-only advisor agent, and OpenCode permissions that hard-block pushes to `main`, merges, Vercel and Supabase production commands, env files and folders outside the repo.
+- A pull request template and an "Agent task" issue template.
+
+### Changed
+
+- Agents may now commit, push their own branch and open a draft pull request without asking. Schema, auth, gamification, new dependencies and CI changes still need a plan approved first. Merging stays human-only.
+- The pre-commit hook refuses commits on `main`.
+
 ## [0.1.2] - 2026-12-29
 
 ### Changed

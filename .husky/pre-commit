@@ -1,3 +1,10 @@
+# main only changes through a reviewed PR (09-engineering-standards.md, AGENTS.md R1).
+branch="$(git rev-parse --abbrev-ref HEAD)"
+if [ "$branch" = "main" ]; then
+  echo "pre-commit: never commit to main. Create a branch: git switch -c feat/<name>" >&2
+  exit 1
+fi
+
 pnpm exec lint-staged
 
 # Secret scan on what is about to be committed. Fails loudly instead of skipping:

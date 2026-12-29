@@ -1,0 +1,24 @@
+## What
+
+<!-- One or two lines. "Closes #N" for issue work. -->
+
+## Why
+
+## How verified
+
+<!-- Commands run, routes smoke-tested (fa + en at 375px), screenshots for UI. Agents: paste the self-review verdict block. -->
+
+- [ ] `pnpm lint && pnpm typecheck && pnpm test && pnpm check:i18n && pnpm build`
+- [ ] Touched routes checked in `fa` and `en` at 375px (or: no UI change)
+
+## Version
+
+<!-- old → new, and the CHANGELOG.md section. Patch for fixes/docs/tooling, minor for features or schema. -->
+
+## Risk / rollback
+
+<!-- Schema, auth, permissions, gamification, env vars, owner actions after merge (migrate, Vercel env), how to revert. "None" is a valid answer. -->
+
+## Guessed / decisions
+
+<!-- Every assumption the docs did not settle, advisor consultations, and copy a native speaker should check. "None" if none. -->

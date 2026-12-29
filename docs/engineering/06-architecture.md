@@ -33,7 +33,7 @@ Deliberately the FocusCrew stack minus everything Hampa doesn't need (no shared 
 
 **Not in the stack, don't add without asking:** Prisma, NextAuth/Auth.js, Clerk, Redis, Upstash, Firebase, Expo (Phase 1), any CSS-in-JS, Moment.js (use `date-fns` + `date-fns-tz` / `Intl`).
 
-## Repo layout (`SiaExplains/hampa`)
+## Repo layout (`hampaclub/hampa`)
 
 ```
 hampa/

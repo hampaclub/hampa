@@ -144,3 +144,5 @@ vite.config.ts.timestamp-*
 *.pem
 .vercel
 next-env.d.ts
+# Agent worktrees (AGENTS.md R1)
+.worktrees/
