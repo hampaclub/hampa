@@ -3,7 +3,7 @@ title: Docs become an Obsidian vault
 type: change
 date: "2026-12-29"
 version: "0.1.4"
-pr: ""
+pr: "https://github.com/hampaclub/hampa/pull/3"
 issue: ""
 tags: [change, docs, agents]
 ---
