@@ -18,12 +18,13 @@ The strategy, structure and examples are in `docs/engineering/13-testing-strateg
 
 ## Commands
 
-| Command           | Runs                                                      | Needs                                 |
-| ----------------- | --------------------------------------------------------- | ------------------------------------- |
-| `pnpm test`       | Unit and component tests                                  | Nothing. Must pass without a database |
-| `pnpm test:int`   | Integration tests. Fails, never skips, without a database | `TEST_DATABASE_URL`                   |
-| `pnpm test:smoke` | Smoke checks against the built app                        | `pnpm build` first                    |
-| `pnpm test:e2e`   | The one end-to-end test, local only                       | `pnpm dev` and `supabase start`       |
+| Command           | Runs                                                                                                                                                                         | Needs                                 |
+| ----------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------- |
+| `pnpm test`       | Unit and component tests                                                                                                                                                     | Nothing. Must pass without a database |
+| `pnpm test:int`   | Integration tests. Fails, never skips, without a database                                                                                                                    | `TEST_DATABASE_URL`                   |
+| `pnpm build:ci`   | Builds with the `.env.ci` dummies, then the leak check: fails if a server-only value is in the browser files, a server-only name has no dummy, or the dummies weren't loaded | Nothing                               |
+| `pnpm test:smoke` | Smoke checks against the built app                                                                                                                                           | `pnpm build` first                    |
+| `pnpm test:e2e`   | The one end-to-end test, local only                                                                                                                                          | `pnpm dev` and `supabase start`       |
 
 Local test database:
 

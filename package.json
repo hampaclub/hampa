@@ -5,11 +5,13 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
+    "build:ci": "set -a && . ./.env.ci && set +a && next build && node scripts/check-client-env.mts",
     "start": "next start",
     "lint": "eslint --max-warnings 0",
     "typecheck": "next typegen && tsc --noEmit",
     "test": "vitest run",
     "check:i18n": "node scripts/check-i18n.mts",
+    "check:client-env": "node scripts/check-client-env.mts",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "prepare": "husky"

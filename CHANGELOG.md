@@ -8,6 +8,13 @@ All notable changes to HampaClub.com. Format: [Keep a Changelog](https://keepach
 
 - Tools that are only needed while building the site are no longer installed in production, which removes 19 known security issues from the production install.
 
+## [0.2.2] - 2026-12-29
+
+### Added
+
+- Tests for languages, text direction, language redirects, the theme, every translation and `robots.txt`.
+- A check on every pull request that no secret from the server can end up in what the browser downloads.
+
 ## [0.2.1] - 2026-12-29
 
 ### Security

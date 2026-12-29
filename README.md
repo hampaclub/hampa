@@ -15,7 +15,7 @@ pnpm install
 pnpm dev            # http://localhost:3000 → redirects to /fa
 ```
 
-Before a PR: `pnpm lint && pnpm typecheck && pnpm test && pnpm check:i18n && pnpm build`.
+Before a PR: `pnpm lint && pnpm typecheck && pnpm test && pnpm check:i18n && pnpm build:ci` (`build:ci` builds with the CI dummy env and checks that no server-only value reaches the browser).
 
 The pre-commit hook runs lint-staged and a gitleaks secret scan; install gitleaks once with `brew install gitleaks`.
 
