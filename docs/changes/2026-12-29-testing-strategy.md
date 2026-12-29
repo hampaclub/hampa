@@ -3,7 +3,7 @@ title: Testing strategy and structure
 type: change
 date: "2026-12-29"
 version: "0.1.7"
-pr: ""
+pr: "https://github.com/hampaclub/hampa/pull/6"
 issue: ""
 tags: [change, testing, agents]
 ---
