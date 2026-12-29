@@ -3,7 +3,7 @@ title: Member ids and account deletion fixed in the handbook
 type: change
 date: "2026-12-29"
 version: "0.1.6"
-pr: ""
+pr: "https://github.com/hampaclub/hampa/pull/5"
 issue: ""
 tags: [change, data-model, gdpr]
 ---
