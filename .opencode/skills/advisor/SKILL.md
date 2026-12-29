@@ -23,7 +23,7 @@ The `advisor` subagent (`.opencode/agents/advisor.md`) is a senior engineer you 
 The advisor starts with no context. Send a packet, not just a question:
 
 ```
-Goal: <task + issue #N, one or two lines>
+Goal: <task + Lifous task title, one or two lines>
 Done when: <bullets>
 Constraints: <the locked items that apply, e.g. "XP server-side only", "RLS deny-all", "no new deps">
 Relevant files: <paths it should read: handbook sections + code>

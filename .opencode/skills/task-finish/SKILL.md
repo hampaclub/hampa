@@ -1,6 +1,6 @@
 ---
 name: task-finish
-description: Clean up after a human merged or closed a Hampa pull request. Verifies the PR state, removes the worktree and local branch, releases the agent:working label and leaves a closing note on the issue. Never merges. Use for "finish issue #N", "clean up", "the PR is merged".
+description: Clean up after a human merged or closed a Hampa pull request. Verifies the PR state, removes the worktree and local branch, and asks to complete the Lifous task in the Hampa project. Never merges. Use for "finish the task …", "clean up", "the PR is merged".
 ---
 
 # task-finish
@@ -13,23 +13,18 @@ Agents never merge. This skill runs **after** a human merged or closed the PR.
 gh pr view <branch-or-number> --json number,state,mergedAt,url
 ```
 
-| State                 | Action                                                                                    |
-| --------------------- | ----------------------------------------------------------------------------------------- |
-| `MERGED`              | Continue                                                                                  |
-| `CLOSED` (not merged) | Continue, and on the issue say it was closed without a merge. Ask whether to start again. |
-| `OPEN`                | **Stop.** Tell the human it is still open. Don't merge.                                   |
-| no PR                 | **Stop.** Ask which PR or branch is meant.                                                |
+| State                 | Action                                                                |
+| --------------------- | --------------------------------------------------------------------- |
+| `MERGED`              | Continue                                                              |
+| `CLOSED` (not merged) | Continue, but leave the Lifous task open. Ask whether to start again. |
+| `OPEN`                | **Stop.** Tell the human it is still open. Don't merge.               |
+| no PR                 | **Stop.** Ask which PR or branch is meant.                            |
 
-## 2. Issue
+## 2. Lifous task
 
-`Closes #N` closes the issue on merge. Then:
+Only when the PR is `MERGED`: ask to complete the task in the Hampa project (`lifous_complete_task` with its id; OpenCode asks the human). If the PR covers only part of the task, don't complete it. Say what's left instead.
 
-```bash
-gh issue edit <N> --remove-label "agent:working"
-gh issue comment <N> --body "Done in <PR url> (v<version>)."
-```
-
-If the PR closed without a merge, still remove the label, and comment the reason if you know it.
+If the PR closed without a merge, leave the task as it is and tell the human.
 
 ## 3. Worktree and branch
 
@@ -59,7 +54,7 @@ git switch main && git pull --ff-only
 ## Report
 
 ```
-Issue #N: closed, label released
+Lifous task: <title> completed | left open (why)
 PR:       <url> MERGED
 Cleaned:  .worktrees/<slug>, branch <branch>
 ```

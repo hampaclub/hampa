@@ -2,6 +2,16 @@
 
 All notable changes to HampaClub.com. Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), versions follow [semver](https://semver.org/).
 
+## [0.1.5] - 2026-12-29
+
+### Added
+
+- Agents read Hampa's issues from the Hampa project in Lifous, through the Lifous MCP connector. They may move a task to Today or mark it done only after you agree. Everything else in a Lifous account stays out of reach.
+
+### Removed
+
+- The GitHub "Agent task" issue template. Issues live in Lifous.
+
 ## [0.1.4] - 2026-12-29
 
 ### Added
