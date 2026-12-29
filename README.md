@@ -2,6 +2,8 @@
 
 HampaClub.com — the members-only web app for the Hampa sports community in Berlin.
 
+Version: 0.1.2
+
 The engineering handbook lives in [`docs/engineering/`](docs/engineering/00-handbook-index.md); start there. [`CLAUDE.md`](CLAUDE.md) is the short version.
 
 ## Run it
