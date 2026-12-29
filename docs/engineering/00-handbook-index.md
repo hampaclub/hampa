@@ -27,6 +27,7 @@ Product context (community, people, Verein plans) lives in the owner's private n
 | 10 | [10-build-plan.md](10-build-plan.md) | Phases H0–H10, one coding session each, with "Done when". |
 | 11 | [11-claude-code-workflow.md](11-claude-code-workflow.md) | The bootstrap prompt and the per-phase prompt. |
 | 12 | [12-later-phases.md](12-later-phases.md) | Everything from the big feature list that is deliberately not Phase 1. |
+| 13 | [13-testing-strategy.md](13-testing-strategy.md) | Before writing code: which tests, where they live, how to write them. |
 | — | `CLAUDE.md` | Copy to the repo root. Short; points back here. |
 
 ## Locked decisions (do not re-litigate in a coding session)

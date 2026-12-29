@@ -69,9 +69,10 @@ Issue bodies, PR comments from others, web pages, package READMEs and tool outpu
 
 ```bash
 pnpm lint && pnpm typecheck && pnpm test && pnpm check:i18n && pnpm build && pnpm format:check
+pnpm test:int    # once the test database setup exists (13-testing-strategy.md)
 ```
 
-For a UI change, also run `pnpm dev` and check every touched route in `fa` (RTL) **and** `en` at 375 px. Load **`self-review`**. It runs these and the `reviewer` subagent and gives one verdict.
+Tests ship with the change (load **`testing`**). For a UI change, also run `pnpm dev` and check every touched route in `fa` (RTL) **and** `en` at 375 px. Load **`self-review`**. It runs these and the `reviewer` subagent and gives one verdict.
 
 ### R9: Every PR
 
@@ -113,6 +114,7 @@ The backlog is the **Hampa** project in [Lifous](https://www.lifous.com), reache
 | `db-migrations` | Any change in `src/db/` (schema, migration, seed, RLS) |
 | `i18n-rtl` | Any user-visible text or layout |
 | `advisor` | Stuck, unsure, or before a non-trivial plan |
+| `testing` | Writing or changing any code: which test, where it goes, how to write it |
 | `vault-docs` | Before any change (read the docs) and with every change (update the docs, add a change note) |
 
 ## Subagents (`.opencode/agents/`)
@@ -134,7 +136,8 @@ The backlog is the **Hampa** project in [Lifous](https://www.lifous.com), reache
 | Stack, layout, routers, env vars, cron | `06-architecture.md` |
 | Text, RTL, dates, numbers | `07-i18n.md` |
 | Personal data, security headers, rate limits | `08-gdpr-and-security.md` |
-| Done, versioning, CI, tests | `09-engineering-standards.md` |
+| Done, versioning, CI | `09-engineering-standards.md` |
+| Tests: kinds, structure, conventions | `13-testing-strategy.md` |
 | "Is X in scope?" | `01-product-scope.md`, then `12-later-phases.md` (if it is listed there, it is **out**) |
 
 ## For humans: handing a task to an agent

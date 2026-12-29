@@ -73,6 +73,7 @@
       "i18n-rtl": "allow",
       "advisor": "allow",
       "vault-docs": "allow",
+      "testing": "allow",
     },
     "task": "allow",
     "question": "allow",

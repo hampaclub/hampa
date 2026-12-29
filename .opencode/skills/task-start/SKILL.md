@@ -68,6 +68,8 @@ Out of scope: <what you will not touch>
 Risk area: none | schema | auth/permissions | gamification | dependency | CI/config
 ```
 
+For each "done when" line, note the test kind that will prove it (`testing` skill).
+
 ## 6. Plan gate
 
 | Risk area | Next step                                                                                                                                                    |
