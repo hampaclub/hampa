@@ -41,11 +41,11 @@ notification_channel: inapp | email | push
 Seeded with Berlin only. Phase 1 UI never exposes it.
 
 ### `users`
-`id` is a FK to `auth.users.id` (created by a Postgres trigger on auth insert — no webhook).
+`id` equals `auth.users.id` (same uuid, copied by a Postgres trigger on auth insert, no webhook). There is **no FK constraint**: on erasure the auth row is deleted and this row stays, anonymised. `users` rows are never deleted (decided 2026-12-29).
 
 | col | type | notes |
 |---|---|---|
-| id | uuid pk, fk auth.users | |
+| id | uuid pk | = `auth.users.id`; no FK, no default |
 | username | citext unique | 3–20, `[a-z0-9_]`, immutable after 1 change |
 | display_name | text | |
 | avatar_url | text null | Supabase Storage `avatars` bucket |
@@ -267,7 +267,7 @@ users *─* users via follows
 
 | Table | On user erasure |
 |---|---|
-| users | anonymise: username → `deleted_<8hex>`, display_name → "Deleted member", null avatar/bio/telegram, status `deleted`, `deleted_at` set; auth.users row deleted |
+| users | anonymise: username → `deleted_<8hex>`, display_name → "Deleted member", null avatar/bio/telegram, status `deleted`, `deleted_at` set, in the erasure transaction; the auth.users row is then hard-deleted via the admin API (idempotent, retried nightly) |
 | event_registrations, follows, notifications, push_subscriptions, notification_preferences, consents | delete |
 | attendances, match_players, xp_events, gem_events, user_sport_stats, user_stats | keep (anonymised via users row) — other members' match history must stay consistent |
 | invites (as inviter) | keep, inviter anonymised |

@@ -2,6 +2,12 @@
 
 All notable changes to HampaClub.com. Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), versions follow [semver](https://semver.org/).
 
+## [0.1.6] - 2026-12-29
+
+### Fixed
+
+- The handbook no longer contradicts itself about deleting an account: the member record keeps its id without a hard link to the login account, so deleting the login keeps other members' match history intact. Deletion now runs in two steps, with an automatic retry.
+
 ## [0.1.5] - 2026-12-29
 
 ### Added
