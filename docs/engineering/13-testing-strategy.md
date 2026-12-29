@@ -28,6 +28,7 @@ How tests are written in this repo: which kinds exist, where each one lives, how
 | **Unit** | Pure functions: formulas, rules, time windows, parsing, `can()` decisions, redirect decisions | Next to the code | `x.test.ts` | No | Yes |
 | **Integration** | tRPC procedures and `src/server/<domain>` services with the real schema: flows, permissions, transactions, races, row security | Next to the code | `x.int.test.ts` | Local `postgres:16` with the Supabase shim | Yes |
 | **Component** | React components with their own logic: forms, button states, `dir`, labels | Next to the component | `x.test.tsx` | No | Yes |
+| **Leak check** | No server-only env value in what the browser downloads (`.next/static`, prerendered pages) | `scripts/check-client-env.mts` | — | No | Yes |
 | **Smoke** | The built app over HTTP: security headers, redirects, `noindex`, 404 for stray paths | `scripts/smoke.mts` | — | No | Yes |
 | **End-to-end** | The one main path through the real UI | `e2e/` | `x.spec.ts` | `supabase start` (real local Auth + Postgres), never plain `postgres:16` | No, local only |
 | **Manual** | Real phones: RTL screens, installing the app, push | The PR description | — | — | — |

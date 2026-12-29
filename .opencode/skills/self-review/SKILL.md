@@ -12,7 +12,7 @@ Answers one question: **can a human safely review and merge this?** This skill r
 From the worktree:
 
 ```bash
-pnpm lint && pnpm typecheck && pnpm test && pnpm check:i18n && pnpm build && pnpm format:check
+pnpm lint && pnpm typecheck && pnpm test && pnpm check:i18n && pnpm build:ci && pnpm format:check
 pnpm test:int   # once the test database setup exists
 ```
 
