@@ -17,6 +17,7 @@ HampaClub.com: members-only web app (PWA) for the Hampa sports community in Berl
 Agents: follow `AGENTS.md` (rules, skills, permissions). In short:
 1. Own branch + worktree per task. 2. Plan → wait for "go" when the task touches schema, auth/permissions, gamification, a new dependency or CI/agent config; otherwise build. 3. `pnpm lint && pnpm typecheck && pnpm test && pnpm check:i18n && pnpm build`; run `pnpm dev` and smoke touched routes in `fa` + `en` at 375px. 4. Commit, push your branch and open a **draft** PR without asking. Never merge, never mark ready, never commit or push to `main`.
 - Bump `package.json` version (semver) + `CHANGELOG.md` line in every PR.
+- `docs/` is an Obsidian vault: read it before any change; every change updates the affected pages and adds a note in `docs/changes/` (`AGENTS.md` R11).
 - No dependencies outside `06-architecture.md` without asking. Nothing outside the current phase. Ask when docs are silent.
 - No secrets: `.env.example` has names only. Say which key you need and stop.
 

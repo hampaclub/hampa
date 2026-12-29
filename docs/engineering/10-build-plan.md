@@ -2,12 +2,12 @@
 title: Build Plan — Phases H0–H10
 type: plan
 status: locked
-updated: 2026-10-20
+updated: 2026-12-29
 ---
 
 # Build plan
 
-One phase = one Claude Code session = one PR. Each has a **Done when** that is verified by running, not by reading. Don't start the next phase until the current one is merged. Feature numbers refer to `04-features-phase-1.md`.
+One phase = one Claude Code session = one PR. Each has a **Done when** that is verified by running, not by reading. Don't start the next phase until the current one is merged. Feature numbers refer to [04-features-phase-1.md](04-features-phase-1.md).
 
 Prerequisites (owner, before H0): Supabase project `hampa-prod` (created as `hampa`) in **eu-central-1** (no staging); Vercel project with Function Region **fra1**; `hampaclub.com` DNS to Vercel; Resend account + domain verified; a `hampa.club.info@…` style mailbox for vendor signups; VAPID keypair generated (`npx web-push generate-vapid-keys`).
 
@@ -19,7 +19,7 @@ Prerequisites (owner, before H0): Supabase project `hampa-prod` (created as `ham
 4. ESLint rule banning physical direction utilities.
 5. `/api/health` returning `{ status, version, database: 'not_configured' }`.
 6. `CHANGELOG.md`, version `0.1.0`, `CLAUDE.md`, `docs/engineering/` copied in.
-7. CI workflow per `09-engineering-standards.md`; `.env.ci`.
+7. CI workflow per [09-engineering-standards.md](09-engineering-standards.md); `.env.ci`.
 8. Deploy: Vercel preview + production on `hampaclub.com`.
 
 **Done when:** `hampaclub.com/fa` renders an RTL placeholder home in Vazirmatn, `/en` LTR in Inter, dark/light toggle works, `/api/health` returns the version, CI is green on the PR.
@@ -62,7 +62,7 @@ Prerequisites (owner, before H0): Supabase project `hampa-prod` (created as `ham
 ## H4 — Attendance + XP ledger (F7, F9 core)
 
 1. Schema: `attendances, xp_events, user_sport_stats, user_stats`.
-2. `src/server/gamification`: config, `xpForLevel/level`, tiers, streak, `recomputeUserStats` — **with the unit tests from `05-gamification.md` §9**.
+2. `src/server/gamification`: config, `xpForLevel/level`, tiers, streak, `recomputeUserStats` — **with the unit tests from [05-gamification.md](05-gamification.md) §9**.
 3. Coach checklist UI (registered + walk-in search), save → attendance + XP in one transaction; void with compensation.
 4. QR: coach "Show QR" page (rolling token), `/checkin/[eventId]/[token]` handler, success/failure screens, window checks, rate limit.
 5. Organizer XP on close.
@@ -109,7 +109,7 @@ Prerequisites (owner, before H0): Supabase project `hampa-prod` (created as `ham
 2. Retention purges in nightly cron (notifications 90d, invites 180d, export files 24h).
 3. Security headers (CSP, HSTS), `noindex` on app routes, gitleaks hook verified, Dependabot security-only config.
 
-**Done when:** a seeded user with attendances and matches deletes their account → their rows are anonymised/deleted exactly per `03-data-model.md`, other members' match history still renders, the export zip opens and contains every listed table.
+**Done when:** a seeded user with attendances and matches deletes their account → their rows are anonymised/deleted exactly per [03-data-model.md](03-data-model.md), other members' match history still renders, the export zip opens and contains every listed table.
 
 ## H10 — Hardening, seed data, launch
 

@@ -2,7 +2,7 @@
 title: Product Scope — Phase 1
 type: reference
 status: locked
-updated: 2026-10-20
+updated: 2026-12-29
 ---
 
 # Product scope — Phase 1 (HampaClub.com web PWA)
@@ -51,7 +51,7 @@ Never: hustle, shaming, "no excuses". Failure states are never red/punitive — 
 
 No feed, posts, comments, reactions · no chat · no manual activity logging · no Strava/Health sync · no GPS (QR only) · no badges wall · no leaderboards · no challenges · no health/discussion section · no author role · no map discovery · no city selector · no payments · no native apps · no AI.
 
-Each of these is listed with its intended later phase in `12-later-phases.md`. Naming an out-of-scope feature in a coding prompt invites building it — don't.
+Each of these is listed with its intended later phase in [12-later-phases.md](12-later-phases.md). Naming an out-of-scope feature in a coding prompt invites building it — don't.
 
 ## Launch definition
 

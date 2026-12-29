@@ -2,7 +2,7 @@
 title: Engineering Standards
 type: standard
 status: locked
-updated: 2026-10-20
+updated: 2026-12-29
 ---
 
 # Engineering standards
@@ -12,7 +12,7 @@ updated: 2026-10-20
 1. TypeScript strict; no `any` to silence errors; no disabled lint rule without a `// why:` comment.
 2. **Typecheck + lint + tests + build pass locally before "done".** Then boot `next dev` and smoke the routes the change touched, in `fa` and one LTR locale, at 375px.
 3. Semantic tokens only in components (colours, spacing, radius from `tokens.css` / Tailwind theme). No raw hex.
-4. No new dependency outside `06-architecture.md` without asking.
+4. No new dependency outside [06-architecture.md](06-architecture.md) without asking.
 5. Schema lives in `src/db/schema`; never create or alter tables in the Supabase dashboard.
 6. Logical CSS properties only (RTL). `ml-`/`mr-`/`pl-`/`pr-`/`left-`/`right-` fail lint.
 7. XP/GEM/level/streak only via `src/server/gamification`. No other module writes to the ledgers.
@@ -54,7 +54,7 @@ jobs:
 
 - **One job, PRs only** (no `push` trigger — Vercel builds `main` anyway).
 - `timeout-minutes: 10`, `cancel-in-progress`.
-- **No `schedule` workflows, ever.** Cron work runs on Vercel (`06-architecture.md`).
+- **No `schedule` workflows, ever.** Cron work runs on Vercel ([06-architecture.md](06-architecture.md)).
 - No deploy workflow — Vercel Git integration deploys previews and production.
 - Dependabot: security updates only.
 - Docs-only PRs (`docs/**`, `*.md`) skip the heavy steps **inside** the job, not via `paths-ignore`: `check` is a required status on `main`, and a path-filtered workflow never reports, which would block the merge.
@@ -74,14 +74,14 @@ Thin and targeted, matching Vitest (+ `@testing-library/react` where needed). Pr
 
 ## Code style
 
-Prettier (with `prettier-plugin-tailwindcss`) decides formatting. Named exports. Colocate component + test. Comment the *why*, especially tunable numbers (point to `05-gamification.md`). Server code in `src/server/<domain>/` as plain functions; routers are thin.
+Prettier (with `prettier-plugin-tailwindcss`) decides formatting. Named exports. Colocate component + test. Comment the *why*, especially tunable numbers (point to [05-gamification.md](05-gamification.md)). Server code in `src/server/<domain>/` as plain functions; routers are thin.
 
 ## Definition of done (per build phase)
 
-- "Done when" from `10-build-plan.md` verified by running it.
+- "Done when" from [10-build-plan.md](10-build-plan.md) verified by running it.
 - Lint, typecheck, tests, i18n check, build pass.
 - Smoke-tested in `fa` + `en` at 375px and desktop.
 - No red/punitive UI in failure states.
 - `.env.example` updated if a variable was added.
 - Version bumped, `CHANGELOG.md` line added.
-- `../../changelog.md` (vault) gets a dated line; `../../context.md` refreshed.
+- Affected handbook pages updated, and a change note added in `docs/changes/` (AGENTS.md R11).

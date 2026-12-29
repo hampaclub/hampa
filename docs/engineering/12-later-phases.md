@@ -2,7 +2,7 @@
 title: Later Phases
 type: reference
 status: draft
-updated: 2026-10-20
+updated: 2026-12-29
 ---
 
 # Later phases — parked on purpose
@@ -12,7 +12,7 @@ Everything from `../features.md` and the Telegram-era wish list that is **not** 
 ## Phase 1.5 — right after launch
 | Item | Notes |
 |---|---|
-| Telegram mirror bot | `10-build-plan.md` last section. Needs `sports.telegram_topic_id`. |
+| Telegram mirror bot | [10-build-plan.md](10-build-plan.md) last section. Needs `sports.telegram_topic_id`. |
 | Google OAuth | Supabase dashboard toggle + a button; no schema change. |
 | Streak insurance UI | `gem_events.streak_insurance` is reserved. Price: 3 GEMs per missed week, max 1 per 4 weeks. |
 | Recurring events | `events.recurrence_rule` (RRULE) + generator in nightly cron. |
@@ -25,7 +25,7 @@ Everything from `../features.md` and the Telegram-era wish list that is **not** 
 | Sport reactions on events/recaps | custom set (💪 🔥 🤝); no generic like |
 | Activity feed (follow-based) | attendance, level-ups, recaps; the `follows` table is ready |
 | Event comments | threaded, coach-moderated, report flow |
-| Health topic / discussion board | explicitly gated by `08-gdpr-and-security.md` — health data is special-category; design as general discussion, never store health attributes |
+| Health topic / discussion board | explicitly gated by [08-gdpr-and-security.md](08-gdpr-and-security.md) — health data is special-category; design as general discussion, never store health attributes |
 | Author role + articles | `global_role` stays; add `permissions` flags |
 | Badges wall | activity (per sport milestones, 4 tiers), event (founding variants), social (Coach, Organizer, Founding Hampa) — computed from existing ledgers; `badges`, `user_badges` |
 | Group leaderboards | opt-in, per sport, consistency-weighted (attendance count, not XP); weekly reset; `leaderboard_snapshots` |

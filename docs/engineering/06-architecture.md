@@ -2,7 +2,7 @@
 title: Architecture
 type: reference
 status: locked
-updated: 2026-10-20
+updated: 2026-12-29
 ---
 
 # Architecture
@@ -16,7 +16,7 @@ Deliberately the FocusCrew stack minus everything Hampa doesn't need (no shared 
 | Framework | **Next.js 15+ App Router**, TypeScript strict | PWA + server actions + route handlers in one deploy |
 | UI | **Tailwind CSS + shadcn/ui** (Radix) | unstyled primitives take the brand tokens; RTL support via logical properties |
 | Fonts | **Vazirmatn** (fa) + **Inter** (en/de), self-hosted `next/font/local`, weights 400/500/600/700 | Vazirmatn **Farsi-Digits build** (`Vazirmatn-FD-*`) for Persian digits — v33 has no `ss01` (H0, 2026-10-20) |
-| i18n | **next-intl**, `[locale]` URL segment | see `07-i18n.md` |
+| i18n | **next-intl**, `[locale]` URL segment | see [07-i18n.md](07-i18n.md) |
 | API | **tRPC v11** in `app/api/trpc/[trpc]/route.ts` + React Query | end-to-end types; the mobile app will consume the same router later |
 | Validation | **zod** schemas in `src/lib/validation/` | single source for forms + API |
 | DB | **Supabase Postgres (eu-central-1, Frankfurt)**, **Drizzle ORM** with `postgres-js` | Transaction pooler `:6543` for the app (`DATABASE_URL`), direct `:5432` for migrations (`DIRECT_URL`) |
@@ -27,7 +27,7 @@ Deliberately the FocusCrew stack minus everything Hampa doesn't need (no shared 
 | PWA | **@serwist/next** | manifest, offline shell, push service worker |
 | Hosting | **Vercel** Hobby (non-commercial — fits the terms), **Function Region `fra1`** | set region on project creation; default is US |
 | Cron | **Vercel Cron** | Hobby: 2 crons, daily only → see "Scheduled work" |
-| CI | **GitHub Actions**, one job, PRs only | see `09-engineering-standards.md` |
+| CI | **GitHub Actions**, one job, PRs only | see [09-engineering-standards.md](09-engineering-standards.md) |
 | Errors | Vercel logs + `console.error` with a request id; Sentry later if needed | no extra vendor at launch |
 | Analytics | none at launch; Vercel Web Analytics (cookieless) can be toggled later | GDPR-simple |
 

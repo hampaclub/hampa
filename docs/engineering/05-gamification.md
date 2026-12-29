@@ -2,7 +2,7 @@
 title: Gamification
 type: spec
 status: locked
-updated: 2026-10-20
+updated: 2026-12-29
 ---
 
 # Gamification — formulas and rules
@@ -91,7 +91,7 @@ Founding-link signups award nothing. Banning/erasing the invitee later does **no
 is_elder = attendances in last 180 days (non-voided) >= ELDER_MIN_ATTENDANCES (10)
 ```
 
-Recomputed nightly and on attendance insert. `elder_since` set on first true; cleared when false (so it is a live status, not a permanent rank). Profile shows a small "Elder" mark; `02-roles-and-permissions.md` gives elders the approval right.
+Recomputed nightly and on attendance insert. `elder_since` set on first true; cleared when false (so it is a live status, not a permanent rank). Profile shows a small "Elder" mark; [02-roles-and-permissions.md](02-roles-and-permissions.md) gives elders the approval right.
 
 ## 7. Recompute function
 

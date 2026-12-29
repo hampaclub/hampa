@@ -2,6 +2,17 @@
 
 All notable changes to HampaClub.com. Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), versions follow [semver](https://semver.org/).
 
+## [0.1.4] - 2026-12-29
+
+### Added
+
+- The `docs/` folder opens as an Obsidian vault, with a home page, a change-note template and one note per change in `docs/changes/`.
+- Agent rule R11 and the `vault-docs` skill: read the docs before any change, and update them with every change.
+
+### Changed
+
+- Links between handbook pages are now clickable, in Obsidian and on GitHub.
+
 ## [0.1.3] - 2026-12-29
 
 ### Added
