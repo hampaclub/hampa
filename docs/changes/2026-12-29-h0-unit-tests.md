@@ -3,7 +3,7 @@ title: Tests for the existing H0 code, and the browser leak check
 type: change
 date: "2026-12-29"
 version: "0.2.2"
-pr: ""
+pr: "https://github.com/hampaclub/hampa/pull/10"
 issue: "Lifous: Tests — Now: cover the existing H0 code"
 tags: [change, testing, security]
 ---
