@@ -2,6 +2,12 @@
 
 All notable changes to HampaClub.com. Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), versions follow [semver](https://semver.org/).
 
+## [0.1.8] - 2026-12-29
+
+### Added
+
+- The testing strategy now has a roadmap: which tests each build phase adds, and when.
+
 ## [0.1.7] - 2026-12-29
 
 ### Added
