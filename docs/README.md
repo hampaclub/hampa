@@ -48,6 +48,7 @@ The sign-in lasts up to 90 days of use. To disconnect: Lifous → **Settings →
 
 Newest first. Obsidian also lists them in the file explorer, sorted by name.
 
+- [2026-12-29 Testing roadmap per phase](changes/2026-12-29-testing-roadmap.md)
 - [2026-12-29 Testing strategy and structure](changes/2026-12-29-testing-strategy.md)
 - [2026-12-29 Member ids and account deletion fixed](changes/2026-12-29-users-auth-erasure.md)
 - [2026-12-29 Issues come from Lifous](changes/2026-12-29-lifous-issues.md)

@@ -192,6 +192,25 @@ Instead of a coverage number, these fail when something new is added without its
 - **Every table has an erasure rule.** `ERASURE_RULES` is typed over all table names, so a new table without a rule fails the typecheck. A test checks that every `delete` or `anonymise` table is also in the export.
 - **Translations:** `pnpm check:i18n` (keys and ICU variables), plus a test that every key formats in all three languages.
 
+## Roadmap: which tests each phase adds
+
+Each phase writes its tests in the same PR as its code. Lifous has one "Tests — …" task per row, to track them.
+
+| When | Tests to add | Kinds | Setup needed first |
+|---|---|---|---|
+| **Now (existing H0 code)** | Text direction and default language; locale redirects and the route matcher; theme logic and the startup script; every translation formats; `robots.txt` and the favicon redirect; scan of the browser files for the dummy values from `.env.ci` | Unit, CI step | None |
+| **Before H1** | No feature tests. Builds the infrastructure: Postgres and smoke steps in CI, the Supabase shim, `resetDb` and its safety checks, factories, fakes, Vitest projects, `renderIntl` | — | — |
+| **H1** login, invites, approval | `can()` permission table; the "every mutation has an action" check; invite expiry and single use; the founding-link race; four-eyes rule; signup trigger (same id, no foreign key); GEM given once; row security catalog test; `decideRedirect`; deleted accounts refused with a valid token; migrations from empty | Unit, integration, component (signup form) | Test setup, `testing-library` and `jsdom` |
+| **H2** sports, coaches, profiles | Sport suspended when its last coach leaves; coach rights only in their own sport; one audit row per role change; step-up before role changes; photo checked, re-encoded, location data removed | Unit, integration | — |
+| **H3** events, waitlist, notifications | Capacity and waitlist order; the last-spot race; cron routes refuse without the secret and are safe to run twice; reminder times in Berlin time across the time changes; preferences decide the channels | Unit, integration | — |
+| **H4** attendance, QR, XP | Gamification rules from [05-gamification.md](05-gamification.md) §9; streaks across ISO week 53 and the time changes; XP never given twice (checklist + QR race); undo nets zero; QR window, rolling token and rate limit; **the one end-to-end test** | Unit, integration, end-to-end | `@playwright/test`, `supabase start` |
+| **H5** matches | Winner XP given once; deleting reverses it; edit only within 48 hours | Integration | — |
+| **H6** follow, elders, GEMs, streaks | Elder status at exactly 10 attendances in 180 days, and lost when they drop out of the window; elders can approve; nightly Monday streak reset; followed people first; manual XP and GEM changes audited | Unit, integration | — |
+| **H7** rules and consent | A major version asks every active member once; a patch asks nobody; each acceptance saved with its version and language | Integration | — |
+| **H8** installable app, push | Subscribe and unsubscribe; dead subscriptions (404/410) removed with a fake sender; install and push on real phones | Integration, manual | — |
+| **H9** export, deletion, security | Deletion per table in one transaction, then the auth user removed with retry; other members' history intact; export has every personal-data table; security headers; app pages not indexable | Integration, smoke | — |
+| **H10** launch | Everything again on `main`, the end-to-end test, every screen right-to-left at 375 px on a real phone, install and push again | All, manual | — |
+
 ## How a feature gets its tests
 
 1. Take the feature's "Done when" and acceptance lines (Lifous task, [04-features-phase-1.md](04-features-phase-1.md)). Write each line down next to the kind of test that proves it.
