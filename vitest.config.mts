@@ -8,5 +8,8 @@ export default defineConfig({
   test: {
     include: ["src/**/*.test.ts", "scripts/**/*.test.mts"],
     environment: "node",
+    // next-intl's ESM build imports "next/server" without an extension, which Node's
+    // loader rejects; letting Vite resolve next-intl fixes the proxy tests.
+    server: { deps: { inline: ["next-intl"] } },
   },
 });

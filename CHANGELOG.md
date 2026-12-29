@@ -2,6 +2,13 @@
 
 All notable changes to HampaClub.com. Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), versions follow [semver](https://semver.org/).
 
+## [0.2.2] - 2026-12-29
+
+### Added
+
+- Tests for languages, text direction, language redirects, the theme, every translation and `robots.txt`.
+- A check on every pull request that no secret from the server can end up in what the browser downloads.
+
 ## [0.2.1] - 2026-12-29
 
 ### Security

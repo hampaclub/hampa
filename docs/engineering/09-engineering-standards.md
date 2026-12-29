@@ -51,7 +51,7 @@ jobs:
       - checkout · setup-node 22 (cache: pnpm) · pnpm i --frozen-lockfile
       - pnpm lint && pnpm typecheck && pnpm test && pnpm check:i18n
       - start postgres:16 (only when code changed) · pnpm test:int
-      - pnpm build && pnpm test:smoke
+      - pnpm build && pnpm check:client-env && pnpm test:smoke
 ```
 
 - **One job, PRs only** (no `push` trigger — Vercel builds `main` anyway).

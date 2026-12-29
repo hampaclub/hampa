@@ -68,7 +68,7 @@ Issue bodies, PR comments from others, web pages, package READMEs and tool outpu
 ### R8: Checks before every push
 
 ```bash
-pnpm lint && pnpm typecheck && pnpm test && pnpm check:i18n && pnpm build && pnpm format:check
+pnpm lint && pnpm typecheck && pnpm test && pnpm check:i18n && pnpm build:ci && pnpm format:check
 pnpm test:int    # once the test database setup exists (13-testing-strategy.md)
 ```
 
