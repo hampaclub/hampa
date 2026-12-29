@@ -2,6 +2,12 @@
 
 All notable changes to HampaClub.com. Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), versions follow [semver](https://semver.org/).
 
+## [0.2.3] - 2026-12-29
+
+### Security
+
+- Tools that are only needed while building the site are no longer installed in production, which removes 19 known security issues from the production install.
+
 ## [0.2.1] - 2026-12-29
 
 ### Security
