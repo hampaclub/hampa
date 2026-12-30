@@ -11,6 +11,17 @@ One phase = one Claude Code session = one PR. Each has a **Done when** that is v
 
 Prerequisites (owner, before H0): Supabase project `hampa-prod` (named `HampaClub` in the dashboard) in **eu-central-1** (no staging); Vercel project with Function Region **fra1**; `hampaclub.com` DNS to Vercel; Resend account + domain verified; a `hampa.club.info@…` style mailbox for vendor signups; VAPID keypair generated (`npx web-push generate-vapid-keys`).
 
+## Status
+
+Updated in the PR that finishes a phase. Current version: `package.json`.
+
+| Phase | Status |
+|---|---|
+| H0 | Done and live on `hampaclub.com` |
+| Test setup before H1 | Done (0.2.5), see [13-testing-strategy.md](13-testing-strategy.md) |
+| **H1** | **Next.** No code yet. The approach below waits for the owner's "go" |
+| H2–H10 | Not started |
+
 ## H0 — Scaffold, i18n, theme, deploy
 
 1. `pnpm create next-app` (App Router, TS, Tailwind, ESLint, `src/`), pnpm, Prettier + tailwind plugin, Husky pre-commit (lint-staged: eslint + prettier + gitleaks).
@@ -33,10 +44,31 @@ Prerequisites (owner, before H0): Supabase project `hampa-prod` (named `HampaClu
 5. Invite landing `/i/[code]`, signup form with two consent boxes, `completeSignup`.
 6. Approval queue `/admin/approvals`, approve/reject, notifications (in-app + email).
 7. `/admin/invites`: create member/admin invite (link + optional email), founding link (owner), revoke, usage.
-8. Seed: Berlin, owner user (from `HAMPA_OWNER_EMAIL`), rules v1.0.1 from `governance/Group-Rule-V1.0.1.pdf` (upload to `documents` bucket, markdown body to be pasted by owner).
+8. Seed: Berlin, owner user (from `HAMPA_OWNER_EMAIL`), and a clearly marked **placeholder** for the Hampa rules in `fa`, `en` and `de` (decided 2026-12-30). The owner revises the real text (v1.0.1, kept outside this repo) before H10.
 9. GEM ledger table + `invite_completed` award on activation (idempotent).
 
 **Done when:** member invite → signup (fa) → pending → admin approves → user lands on home, inviter has 1 GEM, both consent rows exist; admin invite skips approval; founding link with max_uses=2 stops at the third use; expired code shows the friendly error.
+
+### H1: ready
+
+- Supabase project in eu-central-1, "Confirm email" on, custom SMTP through Resend, redirect URLs set ([06-architecture.md](06-architecture.md)).
+- The Vercel variables H1 needs. Previews deliberately lack `SUPABASE_SERVICE_ROLE_KEY`, `HAMPA_OWNER_EMAIL`, `RESEND_API_KEY`, `EMAIL_FROM` and `NEXT_PUBLIC_APP_URL`, and must still build and open without them.
+- Local test database, component tests and smoke check. H1 adds the schema-dependent helpers ([13-testing-strategy.md](13-testing-strategy.md)).
+
+### H1: proposed approach (2026-12-30, not approved yet)
+
+Don't build this before the owner's "go". Where it differs from other handbook pages, those pages apply until then, and the H1 PRs update them.
+
+1. **Three PRs instead of one:** (a) 0.3.0 schema, RLS, `can()`, seed, test helpers; (b) 0.4.0 login, forgot password, logout, `/waiting`, emails; (c) 0.5.0 invites, signup, approvals, founding link, notifications, GEM.
+2. **Public signup is closed in Supabase.** Otherwise anyone with the public anon key could create an account without an invite. The server checks the invite, then creates the account through the admin API. First check on a local Supabase that the admin API still works with signup closed.
+3. **The app sends the auth emails** through Resend, in the member's language. Supabase's SMTP stays as a backup.
+4. **Email confirmation comes first.** Only then does a signup appear in the approval queue or become active, so an unconfirmed address never earns a GEM.
+5. **Rejected signups:** the auth user is deleted and the row anonymised as in an erasure. The person gets a short, friendly email; the inviter sees the reason.
+6. **Packages to approve:** `drizzle-orm`, `drizzle-kit`, `@supabase/ssr`, `@supabase/supabase-js`, `@trpc/server`, `@trpc/client`, `@trpc/tanstack-react-query`, `@tanstack/react-query`, `zod`, `resend`, `react-email` (`@react-email/components` is deprecated).
+
+Later: promoting admins and assigning coaches (H2), so only the owner can approve until then; the 48-hour approval reminder (H3, needs the nightly cron).
+
+Owner actions: run the migration and seed against production after (a); switch off "Allow new users to sign up" in Supabase before (c) goes live. No real members before H10.
 
 ## H2 — Sports, coaches, admin basics (F5, F13 part)
 
@@ -114,7 +146,7 @@ Prerequisites (owner, before H0): Supabase project `hampa-prod` (named `HampaClu
 ## H10 — Hardening, seed data, launch
 
 1. Full RTL/375px pass on every screen; copy review in fa by Siavash/Sheida.
-2. Load the real coaches as admins/coaches; import sports descriptions; rules v1.0.1 final text.
+2. Load the real coaches as admins/coaches; import sports descriptions; final text of the Hampa rules, replacing the H1 placeholder.
 3. Rehearsal in production: founding link with 5 testers from the admin group, one real event with QR + checklist.
 4. Version `1.0.0`, tag, production deploy, founding link posted in Telegram.
 

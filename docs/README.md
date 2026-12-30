@@ -14,7 +14,7 @@ This folder (`docs/`) is an [Obsidian](https://obsidian.md) vault and plain Mark
 
 - [Engineering handbook](engineering/00-handbook-index.md): what to build and how. Locked decisions win.
 - [Product scope](engineering/01-product-scope.md): what Hampa is, and what Phase 1 is not.
-- [Build plan](engineering/10-build-plan.md): phases H0–H10.
+- [Build plan](engineering/10-build-plan.md): phases H0–H10, and which one is next.
 
 ## Folders
 
@@ -48,6 +48,7 @@ The sign-in lasts up to 90 days of use. To disconnect: Lifous → **Settings →
 
 Newest first. Obsidian also lists them in the file explorer, sorted by name.
 
+- [2026-12-30 Project status and H1 handover](changes/2026-12-30-h1-handover.md)
 - [2026-12-30 Test setup before H1](changes/2026-12-30-test-setup.md)
 - [2026-12-30 Email setup and processor list](changes/2026-12-30-email-and-processors.md)
 - [2026-12-29 shadcn and tw-animate-css become dev dependencies](changes/2026-12-29-deps-shadcn-dev.md)

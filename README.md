@@ -2,9 +2,9 @@
 
 HampaClub.com — the members-only web app for the Hampa sports community in Berlin.
 
-Version: 0.2.3
-
 The engineering handbook lives in [`docs/engineering/`](docs/engineering/00-handbook-index.md); start there. [`CLAUDE.md`](CLAUDE.md) is the short version.
+
+**Picking up the work?** The [build plan](docs/engineering/10-build-plan.md#status) shows which phase is next and what is decided. [`AGENTS.md`](AGENTS.md) has the working rules, for people and AI agents. The task list is in Lifous ([how to connect](docs/README.md#lifous-where-the-issues-are)); ask Siavash for access to the Hampa project.
 
 ## Run it
 
@@ -23,4 +23,4 @@ The pre-commit hook runs lint-staged and a gitleaks secret scan; install gitleak
 
 ## Domain
 
-Production is the apex `https://hampaclub.com`; `www.hampaclub.com` redirects to it.
+Production is the apex `https://hampaclub.com`; `www.hampaclub.com` redirects to it. **Not switched yet (2026-12-30):** today the apex still redirects to `www`; the owner changes that in Vercel.
