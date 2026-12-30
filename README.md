@@ -4,7 +4,7 @@ HampaClub.com — the members-only web app for the Hampa sports community in Ber
 
 The engineering handbook lives in [`docs/engineering/`](docs/engineering/00-handbook-index.md); start there. [`CLAUDE.md`](CLAUDE.md) is the short version.
 
-**Picking up the work?** The [build plan](docs/engineering/10-build-plan.md#status) shows which phase is next and what is decided. [`AGENTS.md`](AGENTS.md) has the working rules, for people and AI agents. The task list is in Lifous ([how to connect](docs/README.md#lifous-where-the-issues-are)); ask Siavash for access to the Hampa project.
+**Picking up the work?** The Hampa project in Lifous shows what is next and what blocks it ([how to connect](docs/README.md#lifous-where-the-issues-are)). The [build plan](docs/engineering/10-build-plan.md) says what each phase builds. [`AGENTS.md`](AGENTS.md) has the working rules, for people and AI agents.
 
 ## Run it
 

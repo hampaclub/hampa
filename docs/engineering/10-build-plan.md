@@ -11,16 +11,7 @@ One phase = one Claude Code session = one PR. Each has a **Done when** that is v
 
 Prerequisites (owner, before H0): Supabase project `hampa-prod` (named `HampaClub` in the dashboard) in **eu-central-1** (no staging); Vercel project with Function Region **fra1**; `hampaclub.com` DNS to Vercel; Resend account + domain verified; a `hampa.club.info@…` style mailbox for vendor signups; VAPID keypair generated (`npx web-push generate-vapid-keys`).
 
-## Status
-
-Updated in the PR that finishes a phase. Current version: `package.json`.
-
-| Phase | Status |
-|---|---|
-| H0 | Done and live on `hampaclub.com` |
-| Test setup before H1 | Done (0.2.5), see [13-testing-strategy.md](13-testing-strategy.md) |
-| **H1** | **Next.** No code yet. The approach below waits for the owner's "go" |
-| H2–H10 | Not started |
+Which phase is next, and what blocks it, is tracked in the **Hampa** project in Lifous ([how to connect](../README.md#lifous-where-the-issues-are)). This page says what each phase builds.
 
 ## H0 — Scaffold, i18n, theme, deploy
 

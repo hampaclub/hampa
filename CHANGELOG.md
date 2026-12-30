@@ -2,6 +2,12 @@
 
 All notable changes to HampaClub.com. Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), versions follow [semver](https://semver.org/).
 
+## [0.2.7] - 2026-12-30
+
+### Changed
+
+- The handbook points to the task list for the project status instead of keeping its own copy.
+
 ## [0.2.6] - 2026-12-30
 
 ### Changed
