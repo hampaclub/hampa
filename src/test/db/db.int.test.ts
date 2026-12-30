@@ -20,13 +20,17 @@ describe("test database", () => {
   });
 
   it("gives parallel callers their own connection", async () => {
+    // Reserved connections stay taken until released, so this doesn't depend on timing.
+    const callers = await Promise.all(
+      Array.from({ length: 5 }, () => testDb.reserve()),
+    );
     const pids = await Promise.all(
-      Array.from({ length: 5 }, async () => {
-        const [row] =
-          await testDb`select pg_backend_pid() as pid, pg_sleep(0.05)`;
+      callers.map(async (caller) => {
+        const [row] = await caller`select pg_backend_pid() as pid`;
         return row.pid;
       }),
     );
+    for (const caller of callers) caller.release();
     expect(new Set(pids).size).toBe(5);
   });
 });
