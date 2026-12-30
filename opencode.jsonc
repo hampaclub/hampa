@@ -55,6 +55,9 @@
       "*.opencode/agents/*": "ask",
       "*.github/workflows/*": "ask",
       "*.husky/*": "ask",
+      // Decide which checks and Vercel builds a change skips
+      "*scripts/changes.mjs": "ask",
+      "*vercel.json": "ask",
       "*.git/*": "deny",
     },
     "glob": "allow",

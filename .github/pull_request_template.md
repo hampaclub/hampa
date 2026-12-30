@@ -8,7 +8,7 @@
 
 <!-- Commands run, routes smoke-tested (fa + en at 375px), screenshots for UI. Agents: paste the self-review verdict block. -->
 
-- [ ] `pnpm lint && pnpm typecheck && pnpm test && pnpm check:i18n && pnpm build`
+- [ ] `pnpm lint && pnpm typecheck && pnpm test && pnpm check:i18n && pnpm build:ci` (docs-only per `pnpm check:changes`: `pnpm format:check` only)
 - [ ] Touched routes checked in `fa` and `en` at 375px (or: no UI change)
 - [ ] Docs: affected handbook pages updated, and a change note in `docs/changes/` linked from `docs/README.md`
 

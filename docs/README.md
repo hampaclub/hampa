@@ -48,6 +48,7 @@ The sign-in lasts up to 90 days of use. To disconnect: Lifous → **Settings →
 
 Newest first. Obsidian also lists them in the file explorer, sorted by name.
 
+- [2026-12-30 Docs-only changes skip checks and deploys](changes/2026-12-30-docs-only-skip.md)
 - [2026-12-30 Project status stays in Lifous](changes/2026-12-30-status-in-lifous.md)
 - [2026-12-30 Project status and H1 handover](changes/2026-12-30-h1-handover.md)
 - [2026-12-30 Test setup before H1](changes/2026-12-30-test-setup.md)

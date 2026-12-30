@@ -22,7 +22,7 @@ updated: 2026-12-30
 
 - `package.json` `version` is the app version, shown in the footer and in `/api/health`.
 - Semver: **patch** for fixes/copy, **minor** for a feature or schema change, **major** only for the launch (`1.0.0`) and later breaking relaunches.
-- Each PR bumps the version in its last commit; `CHANGELOG.md` in the repo gets a line under the new version. Tag `v{version}` on merge to `main` (manual `git tag` + push, no release workflow — saves CI).
+- Each PR bumps the version in its last commit; `CHANGELOG.md` in the repo gets a line under the new version. A docs-only PR still bumps it, but isn't deployed (§CI), so the footer and `/api/health` show the last deployed code version until the next code change ships. Tag `v{version}` on merge to `main` (manual `git tag` + push, no release workflow — saves CI).
 
 ## Git flow
 
@@ -59,7 +59,9 @@ jobs:
 - **No `schedule` workflows, ever.** Cron work runs on Vercel ([06-architecture.md](06-architecture.md)).
 - No deploy workflow — Vercel Git integration deploys previews and production.
 - Dependabot: security updates only.
-- Docs-only PRs (`docs/**`, `*.md`) skip the heavy steps **inside** the job, not via `paths-ignore`: `check` is a required status on `main`, and a path-filtered workflow never reports, which would block the merge.
+- Docs-only PRs skip the heavy steps **inside** the job, not via `paths-ignore`: `check` is a required status on `main`, and a path-filtered workflow never reports, which would block the merge.
+- **Docs-only** = every changed file is under `docs/` or a `*.md` outside `src/` and `public/`, plus at most a `package.json` whose only change is `version`. One script decides, `scripts/changes.mjs`: CI (`--ci`), Vercel's `ignoreCommand` in `vercel.json` (`--vercel`) and agents (`pnpm check:changes`). When it can't tell, it counts the change as code and everything runs.
+- **Vercel doesn't build docs-only changes**, neither previews nor production. Previews compare with the branch's last successful deployment or with `main`; production with its last successful deployment, else the last commit (`main` is squash-only, so that is one PR). A human can force a build: Vercel → Deployments → Redeploy, without "Use project's Ignore Build Step".
 
 Build with dummy env values in CI (`.env.ci` committed, no secrets) so `next build` passes without touching Supabase.
 
