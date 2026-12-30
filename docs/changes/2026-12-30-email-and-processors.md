@@ -3,7 +3,7 @@ title: Email setup and processor list
 type: change
 date: "2026-12-30"
 version: "0.2.4"
-pr: ""
+pr: "https://github.com/hampaclub/hampa/pull/12"
 issue: "Lifous 2be01a5f-ad7b-422b-af5b-25aa523eccfc"
 tags: [change, email, gdpr]
 ---
