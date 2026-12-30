@@ -2,7 +2,7 @@
 title: Architecture
 type: reference
 status: locked
-updated: 2026-12-29
+updated: 2026-12-30
 ---
 
 # Architecture
@@ -132,7 +132,15 @@ Production secrets live only in Vercel. **One Supabase project (named `hampa` in
 ## Hosting & domains
 
 - `hampaclub.com` → Vercel, `www` redirects to apex (pick one, state it in README, keep it).
-- DNS: Resend domain verification (SPF/DKIM) on `hampaclub.com`; Supabase custom SMTP → Resend.
+- DNS is at Squarespace. Two email services share `hampaclub.com`, on different names, so don't merge or replace their records:
+
+  | Service | Job | Records |
+  |---|---|---|
+  | **Resend** (verified 2026-12-30, region `eu-west-1`) | sends the app's email | `resend._domainkey` (DKIM), `send` (bounces and SPF) |
+  | **ImprovMX** | receives mail for `@hampaclub.com` and forwards it to the Hampa mailbox | MX and SPF on `hampaclub.com` itself |
+
+  Keep receiving switched off in Resend for `hampaclub.com`: it would compete with ImprovMX. `_dmarc` is `p=none` for now; make it stricter once login emails arrive reliably.
+- Supabase custom SMTP → Resend (`smtp.resend.com`, port 465, user `resend`), with its own sending-only API key. Resend click tracking stays off, because it rewrites login links.
 - Supabase region **must** be eu-central-1 at creation (cannot change later).
 - Vercel Function Region `fra1` set before first deploy.
 

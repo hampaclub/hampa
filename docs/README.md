@@ -2,7 +2,7 @@
 title: Hampa docs, vault home
 type: index
 status: active
-updated: 2026-12-29
+updated: 2026-12-30
 tags: [home]
 ---
 
@@ -48,6 +48,7 @@ The sign-in lasts up to 90 days of use. To disconnect: Lifous → **Settings →
 
 Newest first. Obsidian also lists them in the file explorer, sorted by name.
 
+- [2026-12-30 Email setup and processor list](changes/2026-12-30-email-and-processors.md)
 - [2026-12-29 shadcn and tw-animate-css become dev dependencies](changes/2026-12-29-deps-shadcn-dev.md)
 - [2026-12-29 Tests for the H0 code and the leak check](changes/2026-12-29-h0-unit-tests.md)
 - [2026-12-29 Next.js security upgrade to 16.4.6](changes/2026-12-29-nextjs-security-upgrade.md)

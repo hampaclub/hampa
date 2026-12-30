@@ -2,7 +2,7 @@
 title: GDPR, Datenschutz & Security
 type: standard
 status: locked
-updated: 2026-12-29
+updated: 2026-12-30
 ---
 
 # GDPR / Datenschutz and security
@@ -17,15 +17,19 @@ Until the e.V. exists:
 - **Terms / Nutzungsbedingungen** at `/legal/terms`: invite-only membership, Hampa Rules reference, no warranty, no cost, account termination.
 - When the Verein is registered, swap the responsible party in one place and bump the legal document version → re-consent modal.
 
-## Processors (DPA / AVV required — sign the standard ones in each dashboard)
+## Processors (DPA / AVV required with each one that handles personal data)
 
-| Processor | Data | Region |
-|---|---|---|
-| Supabase | all app data, auth, avatars | **eu-central-1 Frankfurt** — must be chosen at project creation |
-| Vercel | request logs, function execution | Function region `fra1`; edge/CDN global (standard contractual clauses) |
-| Resend | email addresses, email content | US company, EU data residency option — enable EU region if offered; otherwise SCCs via their DPA |
-| cron-job.org (if used for the pinger) | none (it only hits a URL with a secret) | — |
-| Google (only if OAuth enabled later) | identity | SCCs |
+Checked against each provider's own pages on 2026-12-30. Terms change: check again before launch (H10).
+
+| Processor | Data | Region | How the DPA is concluded |
+|---|---|---|---|
+| Supabase | all app data, auth, avatars | **eu-central-1 Frankfurt** for the database and its backups, must be chosen at project creation. Logs and support data may be processed elsewhere | [Part of the terms](https://supabase.com/legal/dpa). Nothing to sign; file a copy |
+| Vercel | request logs, function execution | Function region `fra1`; edge/CDN global, main processing in the US (standard contractual clauses) | **Open on Hobby.** [The DPA](https://vercel.com/legal/dpa) names Pro and Enterprise customers only. See "Open legal items" |
+| Resend (sends the app's email) | email addresses, email content | US company. Our sending region is Ireland (`eu-west-1`), but [account data, email metadata and logs are stored in the US](https://resend.com/docs/dashboard/domains/regions) | [Part of the terms](https://resend.com/legal/dpa), signed version in the Resend dashboard. File a copy |
+| ImprovMX (receives mail for `@hampaclub.com` and forwards it) | sender, subject and content of mail sent to Hampa | US company. Mail is received in AWS Paris and deleted once delivered; delivery servers are in France and the US. Delivery logs: 7 days | [Pre-signed PDF](https://improvmx.com/transparency/gdpr-compliance/), the owner countersigns and files it |
+| Google (Gmail mailbox that ImprovMX forwards to) | mail sent to Hampa | US company | **Open.** See "Open legal items" |
+| cron-job.org (if used for the pinger) | none (it only hits a URL with a secret) | — | not needed |
+| Google (only if OAuth enabled later) | identity | SCCs | decide when enabled |
 
 No analytics, no ad pixels, no third-party fonts (self-hosted), no Google Maps embed (plain link only), no CDN-loaded scripts.
 
@@ -88,6 +92,9 @@ Erasure has two steps. (1) One database transaction applies every per-table rule
 
 ## Open legal items (owner's list, not engineering)
 
-- Sign DPAs: Supabase, Vercel, Resend.
+- **ImprovMX:** countersign the pre-signed DPA and file it. Its pages don't say whether free accounts are covered, so ask them.
+- **Supabase, Resend:** file a dated copy of each DPA. Both apply through the terms.
+- **Vercel:** confirm the plan. The [terms](https://vercel.com/legal/terms) include the DPA by reference, but the DPA itself says it applies to Pro and Enterprise customers. On Hobby, get a written answer from Vercel or move to Pro before real members join. The terms also let Vercel train AI models on content from Hobby teams: opt out in the team settings.
+- **Gmail:** decide whether a private Gmail account may stay the target mailbox for members' mail, or whether it moves to a mailbox with a DPA.
 - Decide whether to publish a phone number in the Impressum.
 - Have Datenschutzerklärung reviewed once the e.V. exists.

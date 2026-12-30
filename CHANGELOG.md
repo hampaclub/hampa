@@ -2,6 +2,12 @@
 
 All notable changes to HampaClub.com. Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), versions follow [semver](https://semver.org/).
 
+## [0.2.4] - 2026-12-30
+
+### Changed
+
+- The handbook now describes how Hampa sends and receives email, and which companies handle members' data and under which agreement.
+
 ## [0.2.3] - 2026-12-29
 
 ### Security
