@@ -3,7 +3,7 @@ title: Docs-only changes skip checks and deploys
 type: change
 date: "2026-12-30"
 version: "0.2.8"
-pr: ""
+pr: "https://github.com/hampaclub/hampa/pull/16"
 issue: ""
 tags: [change, ci, vercel]
 ---
