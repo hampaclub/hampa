@@ -2,7 +2,7 @@
 title: Features — Phase 1
 type: spec
 status: locked
-updated: 2026-12-29
+updated: 2026-12-30
 ---
 
 # Phase 1 feature specs
@@ -13,7 +13,7 @@ Each feature: flow → rules → acceptance. Numbered `F1…F14`; the build plan
 
 **Flow**
 1. User opens `hampaclub.com/i/<code>` (or clicks the email). Page shows inviter name, Hampa one-liner, locale switch.
-2. Creates account: email + password **or** magic link. Username, display name, locale.
+2. Creates account: email + password (no magic link). Username, display name, locale.
 3. Must tick two separate checkboxes: (a) "I have read and accept the Hampa Rules v{x}" (link opens the rules in-app), (b) "I accept the privacy policy". Both recorded in `consents`.
 4. Account created with `status`:
    - `active` if invite `kind ∈ {admin, founding}`

@@ -2,7 +2,7 @@
 title: Product Scope — Phase 1
 type: reference
 status: locked
-updated: 2026-12-29
+updated: 2026-12-30
 ---
 
 # Product scope — Phase 1 (HampaClub.com web PWA)
@@ -32,7 +32,7 @@ Never: hustle, shaming, "no excuses". Failure states are never red/punitive — 
 
 | Area | In |
 |---|---|
-| **Membership** | Invite-only signup (link or email); approval flow; email+password and magic link; rules + privacy consent at signup; founding migration link for Telegram members |
+| **Membership** | Invite-only signup (link or email); approval flow; email+password login; rules + privacy consent at signup; founding migration link for Telegram members |
 | **Profiles** | Display name, username, avatar, bio, optional Telegram handle, sports followed, global level/tier, per-sport levels, streak, GEMs, attendance history, follower/following counts |
 | **Sports** | Owner creates sports; each sport has ≥1 coach (target 2); members "join" a sport to see and be notified of its events; a sport can be suspended (no coach) but never deleted |
 | **Events** | Coaches create/edit/cancel events per sport; capacity + waitlist; one-tap register/unregister; reminders 24h and 2h before; event page with attendee list |

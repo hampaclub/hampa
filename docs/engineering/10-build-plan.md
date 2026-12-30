@@ -2,7 +2,7 @@
 title: Build Plan — Phases H0–H10
 type: plan
 status: locked
-updated: 2026-12-29
+updated: 2026-12-30
 ---
 
 # Build plan
@@ -27,7 +27,7 @@ Prerequisites (owner, before H0): Supabase project `hampa-prod` (created as `ham
 ## H1 — Database, auth, users, consent, invites, approval (F1, F2, F3)
 
 1. Drizzle + `postgres-js`; `DATABASE_URL`/`DIRECT_URL`; schema for `cities, users, invites, consents, rules_versions, audit_log, notifications, notification_preferences`; RLS deny-all migration; trigger `auth.users → public.users`.
-2. Supabase Auth with `@supabase/ssr`: login (password + magic link), forgot password, logout; custom SMTP → Resend; auth email templates in three locales.
+2. Supabase Auth with `@supabase/ssr`: login (email + password, no magic link), forgot password, logout; custom SMTP → Resend; auth email templates in three locales.
 3. Middleware: session refresh, locale, auth redirects, `pending_approval` → `/waiting`.
 4. tRPC setup, context, `can()` with table-driven test.
 5. Invite landing `/i/[code]`, signup form with two consent boxes, `completeSignup`.

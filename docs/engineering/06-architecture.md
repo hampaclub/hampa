@@ -2,7 +2,7 @@
 title: Architecture
 type: reference
 status: locked
-updated: 2026-12-29
+updated: 2026-12-30
 ---
 
 # Architecture
@@ -20,7 +20,7 @@ Deliberately the FocusCrew stack minus everything Hampa doesn't need (no shared 
 | API | **tRPC v11** in `app/api/trpc/[trpc]/route.ts` + React Query | end-to-end types; the mobile app will consume the same router later |
 | Validation | **zod** schemas in `src/lib/validation/` | single source for forms + API |
 | DB | **Supabase Postgres (eu-central-1, Frankfurt)**, **Drizzle ORM** with `postgres-js` | Transaction pooler `:6543` for the app (`DATABASE_URL`), direct `:5432` for migrations (`DIRECT_URL`) |
-| Auth | **Supabase Auth** via `@supabase/ssr` | email+password, magic link; Google OAuth later by dashboard toggle. `public.users.id` = `auth.users.id` (same uuid, no FK constraint: the public row outlives the auth row on erasure), row created by a Postgres trigger |
+| Auth | **Supabase Auth** via `@supabase/ssr` | email+password only, no magic link (decided 2026-12-30); Google OAuth later by dashboard toggle. `public.users.id` = `auth.users.id` (same uuid, no FK constraint: the public row outlives the auth row on erasure), row created by a Postgres trigger |
 | Storage | **Supabase Storage** buckets `avatars` (public read, 2 MB), `documents` (public read, rules PDFs) | created via migration SQL, not the dashboard |
 | Email | **Resend** + React Email templates | auth mails (custom SMTP in Supabase → Resend), notifications |
 | Push | **Web Push** (`web-push` npm, VAPID) | PWA notifications on Android; iOS 16.4+ when installed to home screen |
@@ -132,7 +132,15 @@ Production secrets live only in Vercel. **One Supabase project (named `hampa` in
 ## Hosting & domains
 
 - `hampaclub.com` → Vercel, `www` redirects to apex (pick one, state it in README, keep it).
-- DNS: Resend domain verification (SPF/DKIM) on `hampaclub.com`; Supabase custom SMTP → Resend.
+- DNS is at Squarespace. Two email services share `hampaclub.com`, on different names, so don't merge or replace their records:
+
+  | Service | Job | Records |
+  |---|---|---|
+  | **Resend** (verified 2026-12-30, region `eu-west-1`) | sends the app's email | `resend._domainkey` (DKIM), `send` (bounces and SPF) |
+  | **ImprovMX** | receives mail for `@hampaclub.com` and forwards it to the Hampa mailbox | MX and SPF on `hampaclub.com` itself |
+
+  Keep receiving switched off in Resend for `hampaclub.com`: it would compete with ImprovMX. `_dmarc` is `p=none` for now; make it stricter once the app's emails arrive reliably.
+- Supabase custom SMTP → Resend (`smtp.resend.com`, port 465, user `resend`), with its own sending-only API key. Resend click tracking stays off, because it rewrites the links in confirmation and password reset emails. Redirect URLs allow `hampaclub.com`, `www` and `localhost:3000` only, not Vercel previews: test login locally.
 - Supabase region **must** be eu-central-1 at creation (cannot change later).
 - Vercel Function Region `fra1` set before first deploy.
 
