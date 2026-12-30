@@ -87,4 +87,4 @@ it("waitlists the third member when capacity is 2", async () => {
 
 ## Until H1 is merged
 
-There is no schema yet, so `makeUser`, `callAs`, `callAnon`, the fakes and `permission-cases.ts` don't exist. H1 creates them, adds the migrations to `src/test/db/global-setup.ts` and the Berlin reseed to `resetDb`. Everything else on this page works.
+There is no schema yet, so `makeUser`, `callAs`, `callAnon`, the fakes and `permission-cases.ts` don't exist. H1 creates them, adds the migrations to `src/test/db/global-setup.ts` and the Berlin reseed to `resetDb`. `pnpm test:e2e` arrives in H4. Everything else on this page works.

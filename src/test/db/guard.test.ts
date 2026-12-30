@@ -60,12 +60,14 @@ describe("testDatabase", () => {
       `postgres://u:${secret}@db.example.com/hampa_test`,
       `not a url ${secret}`,
     ]) {
+      let message = "";
       try {
         testDatabase(url);
-        expect.unreachable();
       } catch (error) {
-        expect(String(error)).not.toContain(secret);
+        message = String(error);
       }
+      expect(message).not.toBe("");
+      expect(message).not.toContain(secret);
     }
   });
 });
