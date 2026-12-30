@@ -2,7 +2,7 @@
 title: Testing Strategy
 type: standard
 status: active
-updated: 2026-12-29
+updated: 2026-12-30
 tags: [handbook, testing]
 ---
 
@@ -86,8 +86,10 @@ src/
    ├─ fakes/                          mailer, push, authAdmin: record calls, can be told to fail; authAdmin has a settable reauthenticatedAt
    ├─ caller.ts                       callAs(user, { now }), callAnon({ now })
    ├─ clock.ts                        at(iso), fixedClock(iso), and the named instants below
+   ├─ setup-dom.ts, navigation.ts     component tests: mocked next/navigation, cleanup
    ├─ render.tsx                      renderIntl(ui, { locale }): messages, timeZone Europe/Berlin, next/navigation mocked
    └─ permission-cases.ts             the matrix from 02-roles-and-permissions.md as data
+scripts/test-db.mts                   pnpm test:db, starts the local postgres:16 in Docker
 scripts/smoke.mts                     pnpm test:smoke, after the build
 e2e/golden-path.spec.ts               the one end-to-end test
 vitest.config.mts                     projects: unit (*.test.ts, excludes *.int.test.ts), int (*.int.test.ts), dom (*.test.tsx); TZ=UTC
@@ -95,9 +97,11 @@ vitest.config.mts                     projects: unit (*.test.ts, excludes *.int.
 
 `pnpm test` runs the `unit` and `dom` projects and must pass with no database. `pnpm test:int` runs `int`, and fails rather than skipping when there's no database. `resetDb` runs from the `int` project's `setupFiles`, before every test.
 
+**Built so far (0.2.5):** everything above that doesn't need a schema: `db/`, `clock.ts`, `render.tsx`, the Vitest projects and the smoke check. H1 adds migrations and the Berlin reseed to `db/`, and creates `factories/`, `fakes/`, `caller.ts` and `permission-cases.ts`.
+
 **Factories:** `makeUser()` defaults to `status: "active"` and `globalRole: "member"`, and inserts only `public.users` (there is no foreign key to `auth.users`, see [03-data-model.md](03-data-model.md)). Tests of the signup trigger insert into the shim's `auth.users` instead. Elder and coach are not roles: set them through attendances and `makeSport({ coaches })`.
 
-**Libraries:** Vitest, `@testing-library/react`, `@testing-library/user-event`, `jsdom`, and `@playwright/test` from H4 (approved on 2026-12-29). No `@testing-library/jest-dom`: use plain `expect`. Anything else, including a JSX plugin for Vitest, needs a yes first.
+**Libraries:** Vitest, `@testing-library/react`, `@testing-library/user-event`, `jsdom`, and `@playwright/test` from H4 (approved on 2026-12-29), plus `@testing-library/dom`, which the first two require (2026-12-30). No `@testing-library/jest-dom`: use plain `expect`. Anything else, including a JSX plugin for Vitest, needs a yes first.
 
 ## How to write each kind
 
@@ -200,8 +204,8 @@ Each phase writes its tests in the same PR as its code. Lifous has one "Tests �
 | When | Tests to add | Kinds | Setup needed first |
 |---|---|---|---|
 | **Now (existing H0 code)** | Text direction and default language; locale redirects and the route matcher; theme logic and the startup script; every translation formats; `robots.txt` and the favicon redirect; scan of the browser files for the dummy values from `.env.ci` | Unit, CI step | None |
-| **Before H1** | No feature tests. Builds the infrastructure: Postgres and smoke steps in CI, the Supabase shim, `resetDb` and its safety checks, factories, fakes, Vitest projects, `renderIntl` | — | — |
-| **H1** login, invites, approval | `can()` permission table; the "every mutation has an action" check; invite expiry and single use; the founding-link race; four-eyes rule; signup trigger (same id, no foreign key); GEM given once; row security catalog test; `decideRedirect`; deleted accounts refused with a valid token; migrations from empty | Unit, integration, component (signup form) | Test setup, `testing-library` and `jsdom` |
+| **Before H1** | No feature tests. Builds the infrastructure (done in 0.2.5): Postgres and smoke steps in CI, the Supabase shim, `resetDb` and its safety checks, Vitest projects, test clock, `renderIntl` | — | — |
+| **H1** login, invites, approval | First the schema-dependent helpers: migrations in the test setup, Berlin reseed, factories, fakes, `callAs`. Then: `can()` permission table; the "every mutation has an action" check; invite expiry and single use; the founding-link race; four-eyes rule; signup trigger (same id, no foreign key); GEM given once; row security catalog test; `decideRedirect`; deleted accounts refused with a valid token; migrations from empty | Unit, integration, component (signup form) | Test setup, `testing-library` and `jsdom` |
 | **H2** sports, coaches, profiles | Sport suspended when its last coach leaves; coach rights only in their own sport; one audit row per role change; step-up before role changes; photo checked, re-encoded, location data removed | Unit, integration | — |
 | **H3** events, waitlist, notifications | Capacity and waitlist order; the last-spot race; cron routes refuse without the secret and are safe to run twice; reminder times in Berlin time across the time changes; preferences decide the channels | Unit, integration | — |
 | **H4** attendance, QR, XP | Gamification rules from [05-gamification.md](05-gamification.md) §9; streaks across ISO week 53 and the time changes; XP never given twice (checklist + QR race); undo nets zero; QR window, rolling token and rate limit; **the one end-to-end test** | Unit, integration, end-to-end | `@playwright/test`, `supabase start` |

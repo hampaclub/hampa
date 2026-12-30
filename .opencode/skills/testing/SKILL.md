@@ -29,8 +29,7 @@ The strategy, structure and examples are in `docs/engineering/13-testing-strateg
 Local test database:
 
 ```bash
-docker run -d --name hampa-test -p 54329:5432 \
-  -e POSTGRES_PASSWORD=postgres -e POSTGRES_DB=hampa_test postgres:16
+pnpm test:db   # starts postgres:16 in Docker, or restarts it; Docker must be running
 export TEST_DATABASE_URL=postgres://postgres:postgres@localhost:54329/hampa_test
 ```
 
@@ -86,6 +85,6 @@ it("waitlists the third member when capacity is 2", async () => {
 4. `pnpm test` and `pnpm test:int` pass. Then `self-review`.
 5. In the PR, map each acceptance line to the test that proves it.
 
-## If the infrastructure isn't there yet
+## Until H1 is merged
 
-Until the Lifous task "Tests — Setup before H1" is merged, there's no `test:int`, no helpers and no test database. Write unit tests with the same placement and naming. If the feature needs integration tests, stop and say that the setup task comes first.
+There is no schema yet, so `makeUser`, `callAs`, `callAnon`, the fakes and `permission-cases.ts` don't exist. H1 creates them, adds the migrations to `src/test/db/global-setup.ts` and the Berlin reseed to `resetDb`. `pnpm test:e2e` arrives in H4. Everything else on this page works.

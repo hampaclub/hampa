@@ -2,7 +2,7 @@
 title: Engineering Standards
 type: standard
 status: locked
-updated: 2026-12-29
+updated: 2026-12-30
 ---
 
 # Engineering standards
@@ -50,7 +50,7 @@ jobs:
     steps:
       - checkout · setup-node 22 (cache: pnpm) · pnpm i --frozen-lockfile
       - pnpm lint && pnpm typecheck && pnpm test && pnpm check:i18n
-      - start postgres:16 (only when code changed) · pnpm test:int
+      - pnpm test:db (starts postgres:16) && pnpm test:int
       - pnpm build && pnpm check:client-env && pnpm test:smoke
 ```
 

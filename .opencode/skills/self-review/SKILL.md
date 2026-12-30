@@ -13,7 +13,8 @@ From the worktree:
 
 ```bash
 pnpm lint && pnpm typecheck && pnpm test && pnpm check:i18n && pnpm build:ci && pnpm format:check
-pnpm test:int   # once the test database setup exists
+pnpm test:db && pnpm test:int   # needs Docker and TEST_DATABASE_URL, printed by test:db
+pnpm test:smoke                 # after the build
 ```
 
 Any failure → **FIX FIRST**. Show the first error of each failing command. A docs-only diff (`docs/**`, `*.md`) needs only `pnpm format:check`.

@@ -56,9 +56,17 @@ jobs:
       - if: steps.changes.outputs.code == 'true'
         run: pnpm test
       - if: steps.changes.outputs.code == 'true'
+        name: Integration tests against a throwaway Postgres
+        env:
+          TEST_DATABASE_URL: postgres://postgres:postgres@localhost:54329/hampa_test
+        run: pnpm test:db && pnpm test:int
+      - if: steps.changes.outputs.code == 'true'
         run: pnpm check:i18n
       - if: steps.changes.outputs.code == 'true'
         run: pnpm build
       - if: steps.changes.outputs.code == 'true'
         name: No server-only env values in the browser bundle
         run: pnpm check:client-env
+      - if: steps.changes.outputs.code == 'true'
+        name: Smoke check of the built app
+        run: pnpm test:smoke

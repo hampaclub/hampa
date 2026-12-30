@@ -127,7 +127,7 @@ CRON_SECRET=
 HAMPA_OWNER_EMAIL=
 ```
 
-Production secrets live only in Vercel. **One Supabase project (named `hampa` in the dashboard; referred to as hampa-prod here), no staging** — decided 2026-10-20 to keep it simple. Consequences: Vercel preview deployments get the same DB env, so previews run against production data; local dev uses a local Postgres (`docker run postgres:16` or `supabase start`) for schema work, and migrations are applied to prod only from `main` after merge (`pnpm db:migrate` run by Siavash, never from CI or a preview). Test data must be clearly named (`test-…`) and cleaned up. Revisit if a second developer joins.
+Production secrets live only in Vercel. **One Supabase project (named `HampaClub` in the dashboard; referred to as hampa-prod here), no staging** — decided 2026-10-20 to keep it simple. Consequences: Vercel preview deployments get the same DB env, so previews run against production data; local dev uses a local Postgres (`docker run postgres:16` or `supabase start`) for schema work, and migrations are applied to prod only from `main` after merge (`pnpm db:migrate` run by Siavash, never from CI or a preview). Test data must be clearly named (`test-…`) and cleaned up. Revisit if a second developer joins.
 
 ## Hosting & domains
 
