@@ -3,7 +3,7 @@ title: Project status stays in Lifous
 type: change
 date: "2026-12-30"
 version: "0.2.7"
-pr: ""
+pr: "https://github.com/hampaclub/hampa/pull/15"
 issue: "Lifous 6e363f4e-6a04-4053-94e3-beb9e0a237c4"
 tags: [change, docs]
 ---
