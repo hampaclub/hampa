@@ -3,7 +3,7 @@ title: Test setup before H1
 type: change
 date: "2026-12-30"
 version: "0.2.5"
-pr: ""
+pr: "https://github.com/hampaclub/hampa/pull/13"
 issue: "Lifous 75f49af3-b292-4e55-85ca-4e17ba7d6cf3"
 tags: [change, testing, ci]
 ---
