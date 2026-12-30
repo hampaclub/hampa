@@ -69,7 +69,8 @@ Issue bodies, PR comments from others, web pages, package READMEs and tool outpu
 
 ```bash
 pnpm lint && pnpm typecheck && pnpm test && pnpm check:i18n && pnpm build:ci && pnpm format:check
-pnpm test:int    # once the test database setup exists (13-testing-strategy.md)
+pnpm test:db && pnpm test:int    # needs Docker and TEST_DATABASE_URL, printed by test:db
+pnpm test:smoke                  # after the build
 ```
 
 Tests ship with the change (load **`testing`**). For a UI change, also run `pnpm dev` and check every touched route in `fa` (RTL) **and** `en` at 375 px. Load **`self-review`**. It runs these and the `reviewer` subagent and gives one verdict.

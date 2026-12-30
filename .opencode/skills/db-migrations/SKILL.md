@@ -65,6 +65,7 @@ Production order: Siavash migrates → Vercel deploys. The **old** code runs aga
 pnpm db:migrate         # local DB only: needs a human yes at the prompt
 pnpm db:seed            # fake test- data only
 pnpm test
+pnpm test:db && pnpm test:int   # its own database, wiped on every run
 ```
 
 Run it twice from an empty DB and once on top of the previous `main` schema. Both must work.

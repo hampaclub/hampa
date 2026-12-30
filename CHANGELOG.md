@@ -2,6 +2,12 @@
 
 All notable changes to HampaClub.com. Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), versions follow [semver](https://semver.org/).
 
+## [0.2.5] - 2026-12-30
+
+### Added
+
+- Tests can now run against a real local database, and every change is also checked against the built app. Tests can't connect to the production database.
+
 ## [0.2.4] - 2026-12-30
 
 ### Changed
