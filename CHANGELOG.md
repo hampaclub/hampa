@@ -7,6 +7,7 @@ All notable changes to HampaClub.com. Format: [Keep a Changelog](https://keepach
 ### Changed
 
 - The handbook now describes how Hampa sends and receives email, and which companies handle members' data and under which agreement.
+- Decided: members will log in with email and password. There will be no login by email link.
 
 ## [0.2.3] - 2026-12-29
 
