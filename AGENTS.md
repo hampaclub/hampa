@@ -35,7 +35,7 @@ One task = one branch = one worktree under `.worktrees/` = one PR. Branch names:
 | Edit files in your worktree | Auth, `can()`, roles, invites, approval | Push to `main`, force-push, rewrite history |
 | Commit and push **your** branch | XP / GEM / level / streak logic | Tag or publish a release |
 | Open a **draft** PR, comment on it | A new dependency (`pnpm add`) | Bypass hooks (`--no-verify`) |
-| Read Hampa tasks in Lifous | CI, hooks, `opencode.jsonc`, `.opencode/agents/` | Touch Vercel, Supabase or prod data |
+| Read Hampa tasks in Lifous | CI (incl. `scripts/changes.mjs`, `vercel.json`), hooks, `opencode.jsonc`, `.opencode/agents/` | Touch Vercel, Supabase or prod data |
 | Use the `reviewer` / `advisor` subagents | Anything outside the task or the current phase | Read env files or secrets |
 
 The "Never" column and most of "Ask first" are enforced in `opencode.jsonc`. The rest is on you.
@@ -72,6 +72,8 @@ pnpm lint && pnpm typecheck && pnpm test && pnpm check:i18n && pnpm build:ci && 
 pnpm test:db && pnpm test:int    # needs Docker and TEST_DATABASE_URL, printed by test:db
 pnpm test:smoke                  # after the build
 ```
+
+**Docs-only changes skip all of this except `pnpm format:check`.** `pnpm check:changes` decides: docs-only means `docs/**`, `*.md` outside `src/` and `public/`, and the version bump in `package.json`. CI and Vercel use the same rule, so such a PR runs no build and no deploy.
 
 Tests ship with the change (load **`testing`**). For a UI change, also run `pnpm dev` and check every touched route in `fa` (RTL) **and** `en` at 375 px. Load **`self-review`**. It runs these and the `reviewer` subagent and gives one verdict.
 

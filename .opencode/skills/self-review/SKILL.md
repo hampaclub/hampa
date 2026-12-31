@@ -17,7 +17,7 @@ pnpm test:db && pnpm test:int   # needs Docker and TEST_DATABASE_URL, printed by
 pnpm test:smoke                 # after the build
 ```
 
-Any failure → **FIX FIRST**. Show the first error of each failing command. A docs-only diff (`docs/**`, `*.md`) needs only `pnpm format:check`.
+Any failure → **FIX FIRST**. Show the first error of each failing command. Run `pnpm check:changes` first. If it says **Docs-only change** (`docs/**`, `*.md` outside `src/` and `public/`, and the `package.json` version bump), run only `pnpm format:check`, skip step 3, and still run the reviewer (step 4): docs are the source of truth.
 
 ## 2. Diff scan
 
